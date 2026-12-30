@@ -33,7 +33,7 @@ LlamaDev is a Windows desktop application that provides two modes of AI-assisted
 
 - Windows 10/11 (x64)
 - .NET 8 SDK for building the UI
-- Rust 1.88+ with the MSVC toolchain for the workspace (see [CONTRIBUTING.md](CONTRIBUTING.md))
+- Rust 1.91+ with the MSVC toolchain for the workspace (see [CONTRIBUTING.md](CONTRIBUTING.md))
 
 ## Project Structure
 

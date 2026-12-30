@@ -121,11 +121,7 @@ impl FileSelector {
             }
         }
 
-        if !self.is_supported(p) {
-            return false;
-        }
-
-        true
+        self.is_supported(p)
     }
 
     fn has_ignored_dir(&self, path: &Path) -> bool {

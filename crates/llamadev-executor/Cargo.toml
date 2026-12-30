@@ -3,6 +3,7 @@ name = "llamadev-executor"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+rust-version.workspace = true
 description = "Executor - Executes each step of a plan, validates, and reports errors"
 
 [dependencies]

@@ -76,7 +76,7 @@ repositório, com correção de bugs, limpeza de lints e preparação para GitHu
 - Documentos: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1),
   `SECURITY.md`, `SUPPORT.md`.
 - Versões alinhadas em **1.3.0** (Cargo workspace, csproj, changelog);
-  `rust-version = "1.88"` (edição 2024 + let-chains).
+  `rust-version = "1.91"` (edição 2024, let-chains, `str::floor_char_boundary`), herdado por todos os crates; dependências internas não utilizadas removidas de `[workspace.dependencies]` para manter o clippy `-D warnings` limpo em toolchains mais novas.
 - README atualizado (20 crates, 382 testes, passo de build do CLI Rust, links de
   contribuição/segurança); TODO e CHANGELOG atualizados.
 - Removidos 80 arquivos `.bak` gerados por testes antigos em

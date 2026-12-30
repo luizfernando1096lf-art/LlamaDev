@@ -7,7 +7,7 @@ Thanks for your interest in improving LlamaDev! This guide covers the developmen
 ### Prerequisites
 
 - Windows 10/11 (x64)
-- Rust **1.88+** with the MSVC toolchain (`rustup default stable-msvc`)
+- Rust **1.91+** with the MSVC toolchain (`rustup default stable-msvc`)
 - .NET 8 SDK (for the WPF UI)
 - A local `llama.cpp` build (only needed to run Chat/Agent against a real model)
 

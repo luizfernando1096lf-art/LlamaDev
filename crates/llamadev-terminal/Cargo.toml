@@ -3,6 +3,7 @@ name = "llamadev-terminal"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+rust-version.workspace = true
 description = "Terminal Engine for LlamaDev"
 
 [dependencies]

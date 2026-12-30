@@ -3,6 +3,7 @@ name = "llamadev-workspace"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+rust-version.workspace = true
 description = "Workspace management for LlamaDev"
 
 [dependencies]

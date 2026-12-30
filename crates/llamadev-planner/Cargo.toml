@@ -3,6 +3,7 @@ name = "llamadev-planner"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+rust-version.workspace = true
 description = "Planner - Converts user objectives into structured execution plans"
 
 [dependencies]

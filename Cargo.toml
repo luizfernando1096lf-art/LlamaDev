@@ -26,7 +26,7 @@ members = [
 [workspace.package]
 version = "1.3.0"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.91"
 license = "MIT"
 
 [workspace.dependencies]
@@ -44,23 +44,14 @@ reqwest = { version = "0.12", features = ["json", "stream"] }
 futures-util = "0.3"
 toml = "0.8"
 
-# Internal crates
+# Internal crates (only dependencies actually referenced with `workspace = true`)
 llamadev-common = { path = "crates/llamadev-common" }
-llamadev-infrastructure = { path = "crates/llamadev-infrastructure" }
-llamadev-agent = { path = "crates/llamadev-agent" }
 llamadev-context = { path = "crates/llamadev-context" }
 llamadev-prompt = { path = "crates/llamadev-prompt" }
 llamadev-patch = { path = "crates/llamadev-patch" }
 llamadev-build = { path = "crates/llamadev-build" }
-llamadev-git = { path = "crates/llamadev-git" }
-llamadev-memory = { path = "crates/llamadev-memory" }
-llamadev-search = { path = "crates/llamadev-search" }
-llamadev-indexer = { path = "crates/llamadev-indexer" }
 llamadev-connector = { path = "crates/llamadev-connector" }
-llamadev-terminal = { path = "crates/llamadev-terminal" }
 llamadev-workspace = { path = "crates/llamadev-workspace" }
-llamadev-chat = { path = "crates/llamadev-chat" }
-llamadev-cli = { path = "crates/llamadev-cli" }
 llamadev-orchestrator = { path = "crates/llamadev-orchestrator" }
 llamadev-planner = { path = "crates/llamadev-planner" }
 llamadev-executor = { path = "crates/llamadev-executor" }
