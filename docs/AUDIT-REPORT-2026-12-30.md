@@ -82,11 +82,32 @@ repositório, com correção de bugs, limpeza de lints e preparação para GitHu
 - Removidos 80 arquivos `.bak` gerados por testes antigos em
   `crates/llamadev-patch/`.
 
+## Pós-publicação (2026-12-30)
+
+- Repositório público criado em `luizfernando1096lf-art/LlamaDev` (o usuário
+  `luizfernando1096` não existia; a conta autenticada disponível era
+  `luizfernando1096lf-art`). Links de `OWNER` substituídos.
+- Habilitados: alertas de vulnerabilidade, atualizações de segurança automáticas
+  do Dependabot, secret scanning com push protection, Discussions e
+  private vulnerability reporting. MIT detectada pelo GitHub.
+- PRs do Dependabot: #1 (setup-dotnet 4→6), #2 (checkout 4→7), #3 (reqwest
+  0.12→0.13), #5 (futures-util 0.3.33→0.34), #6 (toml 0.8→1.2), #7
+  (tracing-subscriber 0.3.23→0.24) e #8 (rustls 0.23.42→0.49) mergeados com CI
+  verde; #4 (uuid 1.24→1.30) rebaseado e mergeado em seguida.
+- Dependabot configurado para agrupar atualizações minor/patch por ecossistema
+  (Cargo, NuGet, GitHub Actions); majors continuam em PRs individuais.
+- Badges adicionados ao README (CI, licença MIT, Rust 1.91+, .NET 8, versão).
+- Limpeza local feita (arquivos ignorados, não publicados): `target/` (6,3 GB
+  liberados), `_release/`, `ui/_release/`, `.llamadev/`, `tmp/`, `Hello.cs`,
+  `test_output.txt`, `test_results.txt` e `bin/`/`obj/`. Mantidos
+  `projetos/`, `migrations/`, `proto/` e `Leia a documentação existente antes.txt`
+  (este último é o guia de escopo do usuário).
+
 ## Sugestões fora do escopo (não implementadas)
 
-1. **Substituir `OWNER`** nos links de `.github/ISSUE_TEMPLATE/config.yml` e
-   `SECURITY.md` pelo usuário/organização reais após criar o repositório no GitHub
-   e adicionar badges de CI/versão ao README.
+1. **Repositório remoto**: substituir `OWNER` quando o repositório for movido
+   para outra conta/org (atualmente os links apontam para
+   `luizfernando1096lf-art/LlamaDev`). Badges já adicionados ao README.
 2. **Limpeza de artefatos locais** antes do primeiro commit: confirmar e remover
    `projetos/`, `migrations/`, `proto/`, `tests/` (raiz), `tmp/`, `_release/`,
    `ui/_release/`, `LlamaDev/` (diretório vazio), `Hello.cs`, `test_output.txt`,

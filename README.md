@@ -4,6 +4,14 @@
   <img src="ui/LlamaDev.UI/Assets/LlamaDev-256.png" width="160" alt="LlamaDev Logo"/>
 </p>
 
+<p align="center">
+  <a href="https://github.com/luizfernando1096lf-art/LlamaDev/actions/workflows/ci.yml"><img src="https://github.com/luizfernando1096lf-art/LlamaDev/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/rust-1.91%2B-orange.svg" alt="Rust 1.91+">
+  <img src="https://img.shields.io/badge/.NET-8.0-512BD4.svg" alt=".NET 8">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.3.0-blue.svg" alt="Version 1.3.0"></a>
+</p>
+
 Local AI development agent powered by llama.cpp.
 
 ## What is LlamaDev?

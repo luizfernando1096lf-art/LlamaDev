@@ -37,6 +37,8 @@ All notable changes to LlamaDev are documented here.
 ### Changed
 
 - Versions aligned to **1.3.0** across the Cargo workspace, WPF projects and changelog; workspace declares `rust-version = "1.91"` (inherited by all crates), and unused entries were removed from `[workspace.dependencies]` so `cargo clippy -- -D warnings` stays clean on newer toolchains.
+- README badges (CI, license, Rust, .NET, version) and grouped Dependabot updates (minor/patch grouped per ecosystem; majors stay individual PRs).
+- Repository published publicly with MIT license, secret scanning/push protection, Dependabot alerts and security updates enabled.
 - README updated: 20 crates, 382 tests, Rust CLI build step, contribution/security links.
 - TODO updated with the 30/12 audit; mojibake fixed in `llamadev-permission/Cargo.toml`.
 
