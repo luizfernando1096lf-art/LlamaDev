@@ -1,0 +1,269 @@
+<Window x:Class="LlamaDev.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:LlamaDev.UI.Localization"
+        Title="LlamaDev" Height="720" Width="1020"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBackground}"
+        Icon="Assets/LlamaDev.ico">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Top menu bar -->
+        <Border Grid.Row="0" Grid.ColumnSpan="2"
+                Background="{StaticResource MenuBarBackground}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1"
+                Padding="4,0">
+            <Menu Background="Transparent" Padding="0">
+                <MenuItem x:Name="MenuFile" Padding="8,4">
+                    <MenuItem x:Name="MenuNewProject" Click="OnMenuAction" Tag="NewProject" Padding="8,4"/>
+                    <MenuItem x:Name="MenuOpenProject" Click="OnMenuAction" Tag="OpenProject" Padding="8,4"/>
+                    <Separator/>
+                    <MenuItem x:Name="MenuExit" Click="OnExit" Padding="8,4"/>
+                </MenuItem>
+                <MenuItem x:Name="MenuView" Padding="8,4">
+                    <MenuItem x:Name="MenuDashboard" Click="OnNavigate" Tag="Dashboard" Padding="8,4"/>
+                    <MenuItem x:Name="MenuChat" Click="OnNavigate" Tag="Chat" Padding="8,4"/>
+                    <MenuItem x:Name="MenuAgent" Click="OnNavigate" Tag="Agent" Padding="8,4"/>
+                    <MenuItem x:Name="MenuWorkspace" Click="OnNavigate" Tag="Workspace" Padding="8,4"/>
+                    <MenuItem x:Name="MenuModels" Click="OnNavigate" Tag="Models" Padding="8,4"/>
+                    <Separator/>
+                    <MenuItem x:Name="MenuServer" Click="OnNavigate" Tag="Server" Padding="8,4"/>
+                    <MenuItem x:Name="MenuSettings" Click="OnNavigate" Tag="Settings" Padding="8,4"/>
+                    <MenuItem x:Name="MenuLogs" Click="OnNavigate" Tag="Logs" Padding="8,4"/>
+                    <MenuItem x:Name="MenuDiagnostics" Click="OnNavigate" Tag="Diagnostics" Padding="8,4"/>
+                    <MenuItem x:Name="MenuAdvisor" Click="OnNavigate" Tag="Advisor" Padding="8,4"/>
+                </MenuItem>
+                <MenuItem x:Name="MenuHelp" Padding="8,4">
+                    <MenuItem x:Name="MenuAbout" Click="OnMenuAction" Tag="About" Padding="8,4"/>
+                </MenuItem>
+            </Menu>
+        </Border>
+
+        <!-- Sidebar -->
+        <Border Grid.Row="1" Grid.Column="0"
+                Background="{StaticResource SidebarBackground}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Logo area -->
+                <Border Grid.Row="0" Padding="16,14,16,14">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="36" Height="36" CornerRadius="7" Margin="0,0,10,0" VerticalAlignment="Center">
+                            <Border.Background>
+                                <ImageBrush ImageSource="pack://application:,,,/Assets/LlamaDev-256.png" Stretch="UniformToFill"/>
+                            </Border.Background>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="LlamaDev" FontSize="15" FontWeight="Bold"
+                                       Foreground="White" Margin="0,0,0,2"/>
+                            <TextBlock x:Name="TxtDevAgent" FontSize="10.5"
+                                       Foreground="{StaticResource SidebarForeground}" Opacity="0.7"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Navigation -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="0,0,0,12">
+                        <TextBlock x:Name="TxtOverview" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{StaticResource SidebarForeground}" Opacity="0.5"
+                                   Margin="16,0,16,6"/>
+
+                        <Button x:Name="NavDashboard" Tag="Dashboard"
+                                Click="OnNavClick" Style="{StaticResource NavButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="NavLblDashboard" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="NavChat" Tag="Chat"
+                                Click="OnNavClick" Style="{StaticResource NavButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8BD;" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="NavLblChat" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="NavAgent" Tag="Agent"
+                                Click="OnNavClick" Style="{StaticResource NavButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="NavLblAgent" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="NavWorkspace" Tag="Workspace"
+                                Click="OnNavClick" Style="{StaticResource NavButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="NavLblWorkspace" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="NavModels" Tag="Models"
+                                Click="OnNavClick" Style="{StaticResource NavButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE99A;" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="NavLblModels" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Border Height="1" Background="{StaticResource SidebarForeground}"
+                                Margin="16,10,16,10" Opacity="0.15"/>
+
+                        <TextBlock x:Name="TxtSystem" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{StaticResource SidebarForeground}" Opacity="0.5"
+                                   Margin="16,0,16,6"/>
+
+                        <Button x:Name="NavServer" Tag="Server"
+                                Click="OnNavClick" Style="{StaticResource NavButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE7C4;" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="NavLblServer" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="NavSettings" Tag="Settings"
+                                Click="OnNavClick" Style="{StaticResource NavButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="NavLblSettings" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="NavLogs" Tag="Logs"
+                                Click="OnNavClick" Style="{StaticResource NavButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="NavLblLogs" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="NavDiagnostics" Tag="Diagnostics"
+                                Click="OnNavClick" Style="{StaticResource NavButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="NavLblDiagnostics" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="NavAdvisor" Tag="Advisor"
+                                Click="OnNavClick" Style="{StaticResource NavButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="NavLblAdvisor" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Content area -->
+        <Border Grid.Row="1" Grid.Column="1"
+                Background="{StaticResource ContentBackground}">
+            <ContentControl x:Name="ContentArea" Margin="0"/>
+        </Border>
+
+        <!-- Status bar -->
+        <Border Grid.Row="2" Grid.ColumnSpan="2"
+                Background="{StaticResource StatusBarBackground}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0"
+                Padding="12,4">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Project -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="0,0,14,0">
+                    <Border x:Name="IndicatorProject" Background="{StaticResource MutedForeground}"
+                            CornerRadius="5" Width="9" Height="9" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="StatusLblProject" FontSize="10.5" FontWeight="SemiBold"
+                               Foreground="{StaticResource MutedForeground}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <TextBlock x:Name="TxtStatusProject" Text="\u2014" FontSize="10.5"
+                               Foreground="{StaticResource SecondaryForeground}" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" MaxWidth="120"/>
+                </StackPanel>
+
+                <!-- Model -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,14,0">
+                    <Border x:Name="IndicatorModel" Background="{StaticResource MutedForeground}"
+                            CornerRadius="5" Width="9" Height="9" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="StatusLblModel" FontSize="10.5" FontWeight="SemiBold"
+                               Foreground="{StaticResource MutedForeground}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <TextBlock x:Name="TxtStatusModel" Text="\u2014" FontSize="10.5"
+                               Foreground="{StaticResource SecondaryForeground}" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" MaxWidth="120"/>
+                </StackPanel>
+
+                <!-- Server -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="0,0,14,0">
+                    <Border x:Name="IndicatorServer" Background="{StaticResource MutedForeground}"
+                            CornerRadius="5" Width="9" Height="9" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="StatusLblServer" FontSize="10.5" FontWeight="SemiBold"
+                               Foreground="{StaticResource MutedForeground}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <TextBlock x:Name="TxtStatusServer" FontSize="10.5"
+                               Foreground="{StaticResource SecondaryForeground}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Memory -->
+                <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="0,0,14,0">
+                    <Border x:Name="IndicatorMemory" Background="{StaticResource MutedForeground}"
+                            CornerRadius="5" Width="9" Height="9" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="StatusLblRam" FontSize="10.5" FontWeight="SemiBold"
+                               Foreground="{StaticResource MutedForeground}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <TextBlock x:Name="TxtStatusMemory" Text="\u2014" FontSize="10.5"
+                               Foreground="{StaticResource SecondaryForeground}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Backend -->
+                <StackPanel Grid.Column="4" Orientation="Horizontal" Margin="0,0,14,0">
+                    <Border x:Name="IndicatorBackend" Background="{StaticResource MutedForeground}"
+                            CornerRadius="5" Width="9" Height="9" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="StatusLblBackend" FontSize="10.5" FontWeight="SemiBold"
+                               Foreground="{StaticResource MutedForeground}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <TextBlock x:Name="TxtStatusBackend" Text="\u2014" FontSize="10.5"
+                               Foreground="{StaticResource SecondaryForeground}" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" MaxWidth="100"/>
+                </StackPanel>
+
+                <!-- Messages -->
+                <StackPanel Grid.Column="5" Orientation="Horizontal">
+                    <Border x:Name="IndicatorMessages" Background="{StaticResource MutedForeground}"
+                            CornerRadius="5" Width="9" Height="9" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="StatusLblMsgs" FontSize="10.5" FontWeight="SemiBold"
+                               Foreground="{StaticResource MutedForeground}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <TextBlock x:Name="TxtStatusMessages" Text="0" FontSize="10.5"
+                               Foreground="{StaticResource SecondaryForeground}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Page Name -->
+                <TextBlock Grid.Column="7" x:Name="TxtPageName" Text=""
+                           Foreground="{StaticResource MutedForeground}" FontSize="10"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

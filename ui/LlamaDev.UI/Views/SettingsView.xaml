@@ -1,0 +1,218 @@
+<UserControl x:Class="LlamaDev.UI.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="900">
+    <Grid Background="{StaticResource ContentBackground}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Panel: Categories -->
+        <Border Grid.Column="0" Background="{StaticResource CardBackground}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+            <StackPanel Margin="0,20,0,0">
+                <TextBlock x:Name="LblTitle" Text="Settings" FontSize="16" FontWeight="Bold"
+                           Foreground="{StaticResource PrimaryForeground}" Margin="16,0,16,4"/>
+                <TextBlock x:Name="LblSubtitle" Text="" FontSize="10.5"
+                           Foreground="{StaticResource MutedForeground}" Margin="16,0,16,16"/>
+
+                <!-- Category buttons -->
+                <Button x:Name="BtnCatAll" Content="All" Click="OnCategoryClick" Tag="All"
+                        HorizontalContentAlignment="Left" Padding="16,10,16,10"
+                        Background="Transparent" BorderThickness="0" Cursor="Hand"
+                        FontSize="12.5" Foreground="{StaticResource PrimaryForeground}"/>
+                <Button x:Name="BtnCatHardware" Click="OnCategoryClick" Tag="Hardware"
+                        HorizontalContentAlignment="Left" Padding="16,10,16,10"
+                        Background="Transparent" BorderThickness="0" Cursor="Hand"
+                        FontSize="12.5" Foreground="{StaticResource PrimaryForeground}"/>
+                <Button x:Name="BtnCatContext" Click="OnCategoryClick" Tag="Context"
+                        HorizontalContentAlignment="Left" Padding="16,10,16,10"
+                        Background="Transparent" BorderThickness="0" Cursor="Hand"
+                        FontSize="12.5" Foreground="{StaticResource PrimaryForeground}"/>
+                <Button x:Name="BtnCatSampling" Click="OnCategoryClick" Tag="Sampling"
+                        HorizontalContentAlignment="Left" Padding="16,10,16,10"
+                        Background="Transparent" BorderThickness="0" Cursor="Hand"
+                        FontSize="12.5" Foreground="{StaticResource PrimaryForeground}"/>
+                <Button x:Name="BtnCatServer" Click="OnCategoryClick" Tag="Server"
+                        HorizontalContentAlignment="Left" Padding="16,10,16,10"
+                        Background="Transparent" BorderThickness="0" Cursor="Hand"
+                        FontSize="12.5" Foreground="{StaticResource PrimaryForeground}"/>
+                <Button x:Name="BtnCatModel" Click="OnCategoryClick" Tag="Model"
+                        HorizontalContentAlignment="Left" Padding="16,10,16,10"
+                        Background="Transparent" BorderThickness="0" Cursor="Hand"
+                        FontSize="12.5" Foreground="{StaticResource PrimaryForeground}"/>
+                <Button x:Name="BtnCatPerformance" Click="OnCategoryClick" Tag="Performance"
+                        HorizontalContentAlignment="Left" Padding="16,10,16,10"
+                        Background="Transparent" BorderThickness="0" Cursor="Hand"
+                        FontSize="12.5" Foreground="{StaticResource PrimaryForeground}"/>
+                <Button x:Name="BtnCatLogs" Click="OnCategoryClick" Tag="Logs"
+                        HorizontalContentAlignment="Left" Padding="16,10,16,10"
+                        Background="Transparent" BorderThickness="0" Cursor="Hand"
+                        FontSize="12.5" Foreground="{StaticResource PrimaryForeground}"/>
+
+                <Border Height="1" Background="{StaticResource BorderBrush}" Margin="16,12,16,12"/>
+
+                <!-- Action buttons -->
+                <Button x:Name="BtnSave" Click="OnSave" Content="Save"
+                        Style="{StaticResource ActionButton}" Margin="16,0,16,8"
+                        Padding="14,8"/>
+                <Button x:Name="BtnCancel" Click="OnCancel" Content="Cancel"
+                        Style="{StaticResource SecondaryButton}" Margin="16,0,16,8"
+                        Padding="14,8"/>
+                <Button x:Name="BtnRestoreDefaults" Click="OnRestoreDefaults"
+                        Content="Restore Defaults"
+                        Style="{StaticResource SecondaryButton}" Margin="16,0,16,8"
+                        Padding="14,8"/>
+                <Button x:Name="BtnTestConnection" Click="OnTestConnection"
+                        Content="Test Connection"
+                        Style="{StaticResource SecondaryButton}" Margin="16,0,16,0"
+                        Padding="14,8"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Right Panel: Content -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="0">
+            <StackPanel Margin="24,20,24,20" MaxWidth="700">
+
+                <!-- Core Settings Card -->
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12" Padding="20,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                            <TextBlock Text="&#xE9F3;" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                                       Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="LblCoreSection" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryForeground}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Backend Path -->
+                        <TextBlock x:Name="LblBackendLabel" FontSize="11.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource LabelForeground}" Margin="0,0,0,6"/>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtBackendPath" Grid.Column="0"
+                                     Padding="10,8" FontSize="12.5"
+                                     BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                     Background="{StaticResource CardBackground}"
+                                     Foreground="{StaticResource PrimaryForeground}"
+                                     VerticalContentAlignment="Center"
+                                     TextChanged="OnFieldChanged"/>
+                            <Button Grid.Column="1" Content="Browse..." Click="OnBrowseBackend"
+                                    Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Padding="12,8"/>
+                        </Grid>
+                        <TextBlock x:Name="LblBackendHint" FontSize="10.5"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,14"/>
+
+                        <!-- Models Folder -->
+                        <TextBlock x:Name="LblModelsLabel" FontSize="11.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource LabelForeground}" Margin="0,0,0,6"/>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtModelsFolder" Grid.Column="0"
+                                     Padding="10,8" FontSize="12.5"
+                                     BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                     Background="{StaticResource CardBackground}"
+                                     Foreground="{StaticResource PrimaryForeground}"
+                                     VerticalContentAlignment="Center"
+                                     TextChanged="OnFieldChanged"/>
+                            <Button Grid.Column="1" Content="Browse..." Click="OnBrowseModelsFolder"
+                                    Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Padding="12,8"/>
+                        </Grid>
+                        <TextBlock x:Name="LblModelsHint" FontSize="10.5"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,14"/>
+
+                        <!-- Default Model -->
+                        <TextBlock x:Name="LblModelLabel" FontSize="11.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource LabelForeground}" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtDefaultModel" Padding="10,8" FontSize="12.5"
+                                 BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                 Background="{StaticResource CardBackground}"
+                                 Foreground="{StaticResource PrimaryForeground}"
+                                 VerticalContentAlignment="Center"
+                                 TextChanged="OnFieldChanged"/>
+                        <TextBlock x:Name="LblModelHint" FontSize="10.5"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,14"/>
+
+                        <!-- Workspace Path -->
+                        <TextBlock x:Name="LblWorkspaceLabel" FontSize="11.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource LabelForeground}" Margin="0,0,0,6"/>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtWorkspacePath" Grid.Column="0"
+                                     Padding="10,8" FontSize="12.5"
+                                     BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                     Background="{StaticResource CardBackground}"
+                                     Foreground="{StaticResource PrimaryForeground}"
+                                     VerticalContentAlignment="Center"
+                                     TextChanged="OnFieldChanged"/>
+                            <Button Grid.Column="1" Content="Browse..." Click="OnBrowseWorkspace"
+                                    Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Padding="12,8"/>
+                        </Grid>
+                        <TextBlock x:Name="LblWorkspaceHint" FontSize="10.5"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,4"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- llama.cpp Parameters Section -->
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12" Padding="20,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                            <TextBlock Text="&#xE7C4;" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                                       Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="LblLlamaSection" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryForeground}" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtParamCount" FontSize="11"
+                                       Foreground="{StaticResource MutedForeground}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                        </StackPanel>
+
+                        <!-- Search -->
+                        <TextBox x:Name="TxtSearch" Padding="10,8" FontSize="12.5"
+                                 Margin="0,0,0,12"
+                                 BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                 Background="{StaticResource CardBackground}"
+                                 Foreground="{StaticResource PrimaryForeground}"
+                                 VerticalContentAlignment="Center"
+                                 TextChanged="OnSearchChanged"/>
+
+                        <!-- Category filter pills -->
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
+                                      Margin="0,0,0,12">
+                            <StackPanel x:Name="CategoryPills" Orientation="Horizontal"/>
+                        </ScrollViewer>
+
+                        <!-- Parameter list -->
+                        <StackPanel x:Name="ParamList"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Status Message -->
+                <Border x:Name="StatusBorder" Background="{StaticResource AccentLight}" CornerRadius="5"
+                        Padding="12,10" Margin="0,0,0,12" Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="StatusIcon" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                   Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="StatusMessage" Text="" FontSize="12"
+                                   Foreground="{StaticResource PrimaryForeground}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Dirty indicator -->
+                <TextBlock x:Name="TxtDirtyIndicator" Text="● Unsaved changes"
+                           FontSize="11" Foreground="{StaticResource WarningBrush}"
+                           Margin="0,0,0,8" Visibility="Collapsed"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

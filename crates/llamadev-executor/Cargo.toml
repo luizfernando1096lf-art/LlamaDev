@@ -1,0 +1,14 @@
+[package]
+name = "llamadev-executor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Executor - Executes each step of a plan, validates, and reports errors"
+
+[dependencies]
+llamadev-common.workspace = true
+llamadev-planner.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+chrono.workspace = true

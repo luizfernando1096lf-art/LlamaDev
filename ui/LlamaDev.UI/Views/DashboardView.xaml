@@ -1,0 +1,402 @@
+<UserControl x:Class="LlamaDev.UI.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="900">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Background="{StaticResource ContentBackground}">
+        <StackPanel Margin="24,20" MaxWidth="900">
+
+            <!-- Header with Logo -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                <Border Width="48" Height="48" CornerRadius="10" Margin="0,0,14,0" VerticalAlignment="Center">
+                    <Border.Background>
+                        <ImageBrush ImageSource="pack://application:,,,/Assets/LlamaDev-256.png" Stretch="UniformToFill"/>
+                    </Border.Background>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="TxtTitle" Text="Dashboard" Style="{StaticResource PageTitle}" Margin="0,0,0,4"/>
+                    <TextBlock x:Name="TxtSubtitle" Text="Welcome to LlamaDev" Style="{StaticResource PageSubtitle}" Margin="0,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <!-- ROW 1: HEALTH SCORE                                           -->
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,16,0,12" Padding="20,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Score Circle -->
+                    <Border x:Name="ScoreBorder" Grid.Column="0" Width="72" Height="72" CornerRadius="36"
+                            Background="{StaticResource AccentLight}" Margin="0,0,20,0"
+                            VerticalAlignment="Center">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock x:Name="TxtScoreValue" Text="0" FontSize="26" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center"/>
+                            <TextBlock Text="/100" FontSize="10"
+                                       Foreground="{StaticResource MutedForeground}" HorizontalAlignment="Center"
+                                       Margin="0,-4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Score Details -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtHealthLabel" Text="Health Score" FontSize="16" FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryForeground}" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtHealthStatus" Text="Checking..." FontSize="13"
+                                   Foreground="{StaticResource SecondaryForeground}" Margin="0,0,0,8"/>
+                        <!-- Progress Bar -->
+                        <Border Background="{StaticResource BorderBrush}" CornerRadius="3" Height="6" MaxWidth="400">
+                            <Border x:Name="ScoreProgress" Background="{StaticResource AccentBrush}" CornerRadius="3"
+                                    Height="6" HorizontalAlignment="Left" Width="0"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <!-- ROW 2: HARDWARE + CURRENT MODEL                               -->
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Hardware Card -->
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="18,14">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="&#xE99A;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                       Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="TxtHardwareTitle" Text="Hardware" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryForeground}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- CPU -->
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="TxtCpuLabel" Text="CPU" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{StaticResource MutedForeground}"/>
+                            <TextBlock x:Name="TxtCpuValue" Grid.Column="1" Text="Detecting..." FontSize="11"
+                                       Foreground="{StaticResource SecondaryForeground}" TextTrimming="CharacterEllipsis"/>
+                        </Grid>
+
+                        <!-- RAM -->
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="TxtRamLabel" Text="RAM" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{StaticResource MutedForeground}"/>
+                            <TextBlock x:Name="TxtRamValue" Grid.Column="1" Text="Detecting..." FontSize="11"
+                                       Foreground="{StaticResource SecondaryForeground}" TextTrimming="CharacterEllipsis"/>
+                        </Grid>
+
+                        <!-- GPU -->
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="TxtGpuLabel" Text="GPU" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{StaticResource MutedForeground}"/>
+                            <TextBlock x:Name="TxtGpuValue" Grid.Column="1" Text="Detecting..." FontSize="11"
+                                       Foreground="{StaticResource SecondaryForeground}" TextTrimming="CharacterEllipsis"/>
+                        </Grid>
+
+                        <!-- CUDA -->
+                        <Grid Margin="0,0,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="TxtCudaLabel" Text="CUDA" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{StaticResource MutedForeground}"/>
+                            <TextBlock x:Name="TxtCudaValue" Grid.Column="1" Text="Detecting..." FontSize="11"
+                                       Foreground="{StaticResource SecondaryForeground}" TextTrimming="CharacterEllipsis"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Current Model Card -->
+                <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="18,14">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="&#xE99A;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                       Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="TxtModelTitle" Text="Current Model" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryForeground}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <TextBlock x:Name="TxtModelName" Text="" FontSize="14" FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryForeground}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtModelStatus" Text="" FontSize="11"
+                                   Foreground="{StaticResource SecondaryForeground}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+                        <!-- Model Details Grid -->
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock x:Name="TxtModelSizeLabel" Text="Size" FontSize="10"
+                                           Foreground="{StaticResource MutedForeground}"/>
+                                <TextBlock x:Name="TxtModelSizeValue" Text="—" FontSize="11"
+                                           Foreground="{StaticResource SecondaryForeground}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock x:Name="TxtModelBackendLabel" Text="Backend" FontSize="10"
+                                           Foreground="{StaticResource MutedForeground}"/>
+                                <TextBlock x:Name="TxtModelBackendValue" Text="—" FontSize="11"
+                                           Foreground="{StaticResource SecondaryForeground}"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <!-- ROW 3: WORKSPACE + SERVER                                     -->
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Workspace Card -->
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="18,14">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                       Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="TxtWorkspaceTitle" Text="Workspace" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryForeground}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <TextBlock x:Name="TxtWorkspacePath" Text="" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryForeground}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtWorkspaceInfo" Text="" FontSize="11"
+                                   Foreground="{StaticResource SecondaryForeground}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Server Card -->
+                <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="18,14">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="&#xE7C4;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                       Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="TxtServerTitle" Text="Server" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryForeground}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <Border x:Name="ServerIndicator" Background="{StaticResource MutedForeground}" CornerRadius="4"
+                                    Width="10" Height="10" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtServerStatus" Text="Checking..." FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryForeground}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <TextBlock x:Name="TxtServerEndpoint" Text="" FontSize="11"
+                                   Foreground="{StaticResource SecondaryForeground}" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtServerInfo" Text="" FontSize="11"
+                                   Foreground="{StaticResource SecondaryForeground}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <!-- ROW 4: ADVISOR RECOMMENDATIONS                               -->
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12" Padding="18,14">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                   Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="TxtAdvisorTitle" Text="Advisor" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryForeground}" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Recommendations -->
+                    <StackPanel x:Name="AdvisorStack">
+                        <TextBlock x:Name="TxtAdvisorEmpty" Text="" FontSize="11"
+                                   Foreground="{StaticResource MutedForeground}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <!-- ROW 5: INITIAL CHECKLIST                                      -->
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12" Padding="18,14">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                   Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="TxtChecklistTitle" Text="Setup Checklist" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryForeground}" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Checklist Items -->
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Step 1: Backend -->
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock x:Name="TxtCheck1Icon" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                       VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <StackPanel>
+                                <TextBlock x:Name="TxtCheck1Label" Text="Backend" FontSize="12" FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryForeground}"/>
+                                <TextBlock x:Name="TxtCheck1Detail" Text="" FontSize="10.5"
+                                           Foreground="{StaticResource MutedForeground}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Step 2: Models Folder -->
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock x:Name="TxtCheck2Icon" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                       VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <StackPanel>
+                                <TextBlock x:Name="TxtCheck2Label" Text="Models Folder" FontSize="12" FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryForeground}"/>
+                                <TextBlock x:Name="TxtCheck2Detail" Text="" FontSize="10.5"
+                                           Foreground="{StaticResource MutedForeground}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Step 3: Model Selected -->
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock x:Name="TxtCheck3Icon" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                       VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <StackPanel>
+                                <TextBlock x:Name="TxtCheck3Label" Text="Model Selected" FontSize="12" FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryForeground}"/>
+                                <TextBlock x:Name="TxtCheck3Detail" Text="" FontSize="10.5"
+                                           Foreground="{StaticResource MutedForeground}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Step 4: Server Running -->
+                        <StackPanel Grid.Row="3" Orientation="Horizontal">
+                            <TextBlock x:Name="TxtCheck4Icon" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                       VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <StackPanel>
+                                <TextBlock x:Name="TxtCheck4Label" Text="Server Running" FontSize="12" FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryForeground}"/>
+                                <TextBlock x:Name="TxtCheck4Detail" Text="" FontSize="10.5"
+                                           Foreground="{StaticResource MutedForeground}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <!-- ROW 6: QUICK ACTIONS                                          -->
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <TextBlock x:Name="TxtQuickActionsTitle" Text="QUICK ACTIONS" FontSize="10" FontWeight="SemiBold"
+                       Foreground="{StaticResource MutedForeground}" Margin="0,8,0,8"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Click="OnOpenProject" Margin="0,0,6,0" Cursor="Hand">
+                    <Border Background="{StaticResource SidebarBackground}" CornerRadius="6"
+                            Padding="14,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="22"
+                                       Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="TxtActionOpenProject" Text="Open Project" FontSize="11.5" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryForeground}" HorizontalAlignment="Center" Margin="0,0,0,2"/>
+                            <TextBlock x:Name="TxtActionOpenProjectSub" Text="Browse workspace folder" FontSize="10"
+                                       Foreground="{StaticResource MutedForeground}" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <Button Grid.Column="1" Click="OnConfigureModel" Margin="3,0,3,0" Cursor="Hand">
+                    <Border Background="{StaticResource SidebarBackground}" CornerRadius="6"
+                            Padding="14,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="&#xE99A;" FontFamily="Segoe MDL2 Assets" FontSize="22"
+                                       Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="TxtActionConfigureModel" Text="Configure Model" FontSize="11.5" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryForeground}" HorizontalAlignment="Center" Margin="0,0,0,2"/>
+                            <TextBlock x:Name="TxtActionConfigureModelSub" Text="Select and manage models" FontSize="10"
+                                       Foreground="{StaticResource MutedForeground}" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <Button Grid.Column="2" Click="OnStartServer" Margin="3,0,3,0" Cursor="Hand">
+                    <Border Background="{StaticResource SidebarBackground}" CornerRadius="6"
+                            Padding="14,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="&#xE7C4;" FontFamily="Segoe MDL2 Assets" FontSize="22"
+                                       Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="TxtActionStartServer" Text="Start Server" FontSize="11.5" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryForeground}" HorizontalAlignment="Center" Margin="0,0,0,2"/>
+                            <TextBlock x:Name="TxtActionStartServerSub" Text="Launch llama.cpp server" FontSize="10"
+                                       Foreground="{StaticResource MutedForeground}" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <Button Grid.Column="3" Click="OnOpenChat" Margin="3,0,3,0" Cursor="Hand">
+                    <Border Background="{StaticResource SidebarBackground}" CornerRadius="6"
+                            Padding="14,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="&#xE8BD;" FontFamily="Segoe MDL2 Assets" FontSize="22"
+                                       Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="TxtActionOpenChat" Text="Open Chat" FontSize="11.5" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryForeground}" HorizontalAlignment="Center" Margin="0,0,0,2"/>
+                            <TextBlock x:Name="TxtActionOpenChatSub" Text="Start a conversation" FontSize="10"
+                                       Foreground="{StaticResource MutedForeground}" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <Button Grid.Column="4" Click="OnDiagnostic" Margin="6,0,0,0" Cursor="Hand">
+                    <Border Background="{StaticResource SidebarBackground}" CornerRadius="6"
+                            Padding="14,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" FontSize="22"
+                                       Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="TxtActionDiagnostic" Text="Diagnostic" FontSize="11.5" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryForeground}" HorizontalAlignment="Center" Margin="0,0,0,2"/>
+                            <TextBlock x:Name="TxtActionDiagnosticSub" Text="System health check" FontSize="10"
+                                       Foreground="{StaticResource MutedForeground}" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Button>
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

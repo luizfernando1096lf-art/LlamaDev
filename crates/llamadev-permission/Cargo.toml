@@ -1,0 +1,18 @@
+[package]
+name = "llamadev-permission"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Permission Manager for LlamaDev — controls sensitive operations with user authorization"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+tempfile = "3"

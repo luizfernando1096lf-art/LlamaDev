@@ -1,0 +1,62 @@
+[
+  {
+    "name": "--spec-type",
+    "description": "Define o tipo de decodificação especulativa a ser utilizada. O modo \"none\" desativa a decodificação especulativa. Os modos \"draft-simple\" e \"draft-eagle3\" utilizam modelos de rascunho para especular tokens futuros, permitindo geração mais rápida ao verificar múltiplos tokens de uma vez.",
+    "when_use": "Use quando deseja acelerar a inferência aproveitando um modelo de rascunho leve para prever múltiplos tokens, que são então verificados pelo modelo principal. Ideal quando se tem VRAM suficiente para carregar tanto o modelo principal quanto o modelo de rascunho.",
+    "when_avoid": "Evite quando a VRAM é limitada, pois o modelo de rascunho consome memória adicional. Evite também quando a estabilidade da saída é prioridade, já que erros no rascunho podem causar rejeições e retrabalho.",
+    "impact_cpu": "low",
+    "impact_gpu": "medium",
+    "impact_ram": "medium",
+    "impact_vram": "medium",
+    "impact_speed": "high",
+    "impact_quality": "low"
+  },
+  {
+    "name": "--spec-draft-n-max",
+    "description": "Define o número máximo de tokens a serem gerados pelo modelo de rascunho em cada rodada de decodificação especulativa. Controla o limite superior de quantos tokens podem ser especulados antes de serem verificados pelo modelo principal.",
+    "when_use": "Use valores mais altos quando deseja maximizar o ganho de velocidade e o modelo de rascunho tem boa taxa de aceitação. Aumentar este valor permite que mais tokens sejam verificados em paralelo, reduzindo a latência por token gerado.",
+    "when_avoid": "Evite valores muito altos quando o modelo de rascunho tem baixa taxa de aceitação, pois tokens rejeitados representam desperdício de computação. Valores excessivos podem aumentar o uso de memória sem benefício proporcional.",
+    "impact_cpu": "low",
+    "impact_gpu": "medium",
+    "impact_ram": "low",
+    "impact_vram": "low",
+    "impact_speed": "high",
+    "impact_quality": "none"
+  },
+  {
+    "name": "--spec-draft-n-min",
+    "description": "Define o número mínimo de tokens de rascunho que devem ser utilizados em cada rodada de decodificação especulativa. Força o modelo a produzir pelo menos esta quantidade de tokens antes de enviar para verificação pelo modelo principal.",
+    "when_use": "Use valores maiores quando deseja garantir um throughput mínimo constante e o modelo de rascunho é confiável. Ajuda a amortizar o custo da verificação ao processar sempre um lote mínimo de tokens.",
+    "when_avoid": "Evite valores altos quando o modelo de rascunho é pouco confiável, pois forçar muitos tokens de rascunho pode resultar em muitas rejeições e desperdício de recursos. Valores muito altos também podem aumentar a latência percebida.",
+    "impact_cpu": "low",
+    "impact_gpu": "medium",
+    "impact_ram": "low",
+    "impact_vram": "low",
+    "impact_speed": "medium",
+    "impact_quality": "none"
+  },
+  {
+    "name": "--spec-draft-p-split",
+    "description": "Controla a probabilidade de divisão na decodificação especulativa, determinando como os tokens de rascunho são distribuídos entre diferentes caminhos de previsão. Valores mais altos favorecem uma divisão mais equilibrada entre os caminhos do modelo de rascunho.",
+    "when_use": "Use quando deseja refinar o comportamento do modelo de rascunho em cenários com múltiplos caminhos de previsão. Ajustar este parâmetro pode melhorar a taxa de aceitação em modelos de rascunho mais complexos como o EAGLE-3.",
+    "when_avoid": "Evite alterar este parâmetro sem entender o impacto específico no modelo de rascunho utilizado. Para modelos simples como draft-simple, o efeito pode ser mínimo ou negativo.",
+    "impact_cpu": "low",
+    "impact_gpu": "low",
+    "impact_ram": "none",
+    "impact_vram": "none",
+    "impact_speed": "low",
+    "impact_quality": "low"
+  },
+  {
+    "name": "--spec-draft-p-min",
+    "description": "Define a probabilidade mínima para que um token de rascunho seja aceito durante a decodificação especulativa. Quando o modo greedy está ativo, tokens com probabilidade abaixo deste limiar são rejeitados. Valores mais altos tornam a verificação mais rigorosa.",
+    "when_use": "Use para controlar a qualidade dos tokens especulativos aceitos. Aumentar este valor melhora a qualidade da saída ao rejeitar tokens com baixa confiança, sendo útil quando a precisão é mais importante que a velocidade.",
+    "when_avoid": "Evite valores muito altos, pois podem rejeitar a maioria dos tokens de rascunho, anulando o benefício da decodificação especulativa. Valores muito baixos podem aceitar tokens de baixa qualidade, degradando a saída.",
+    "impact_cpu": "low",
+    "impact_gpu": "low",
+    "impact_ram": "none",
+    "impact_vram": "none",
+    "impact_speed": "low",
+    "impact_quality": "medium"
+  }
+]

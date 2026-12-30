@@ -1,0 +1,24 @@
+[package]
+name = "llamadev-orchestrator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Orchestrator - Coordinates flow between all LlamaDev modules"
+
+[dependencies]
+llamadev-common.workspace = true
+llamadev-workspace.workspace = true
+llamadev-context.workspace = true
+llamadev-prompt.workspace = true
+llamadev-connector.workspace = true
+llamadev-patch.workspace = true
+llamadev-build.workspace = true
+llamadev-planner.workspace = true
+llamadev-executor.workspace = true
+llamadev-permission.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+serde_json.workspace = true

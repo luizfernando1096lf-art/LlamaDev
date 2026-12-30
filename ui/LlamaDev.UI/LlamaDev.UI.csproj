@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>LlamaDev.UI</RootNamespace>
+    <AssemblyName>LlamaDev.UI</AssemblyName>
+    <Version>1.3.0</Version>
+    <ApplicationIcon>Assets\LlamaDev.ico</ApplicationIcon>
+    <Win32Icon>Assets\LlamaDev.ico</Win32Icon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\LlamaDev.png" />
+    <Resource Include="Assets\LlamaDev.ico" />
+    <Resource Include="Assets\LlamaDev-256.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LlamaDev.UI.Core\LlamaDev.UI.Core.csproj" />
+  </ItemGroup>
+
+</Project>

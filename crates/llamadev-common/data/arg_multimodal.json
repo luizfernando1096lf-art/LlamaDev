@@ -1,0 +1,86 @@
+[
+  {
+    "name": "--mmproj",
+    "description": "Caminho para o arquivo de projetor multimodal (GGUF). Este arquivo contém o modelo de projeção que conecta o encoder visual ao modelo de linguagem, permitindo que o LLM processe imagens.",
+    "when_use": "Use quando deseja carregar um projetor multimodal específico do disco local para habilitar processamento de imagens com um modelo de linguagem.",
+    "when_avoid": "Evite quando não há necessidade de processamento multimodal ou quando o modelo já possui projeção integrada. Evite especificar junto com --mmproj-url ou --mmproj-auto.",
+    "impact_cpu": "low",
+    "impact_gpu": "low",
+    "impact_ram": "medium",
+    "impact_vram": "medium",
+    "impact_speed": "medium",
+    "impact_quality": "high"
+  },
+  {
+    "name": "--mmproj-url",
+    "description": "URL para download do arquivo de projetor multimodal (GGUF). O arquivo é baixado automaticamente e utilizado para conectar o encoder visual ao modelo de linguagem.",
+    "when_use": "Use quando deseja utilizar um projetor multimodal hospedado remotamente sem precisar fazer download manualmente.",
+    "when_avoid": "Evite em ambientes sem acesso à internet ou com conexões instáveis. Evite quando já especificou --mmproj com caminho local.",
+    "impact_cpu": "low",
+    "impact_gpu": "low",
+    "impact_ram": "medium",
+    "impact_vram": "medium",
+    "impact_speed": "low",
+    "impact_quality": "high"
+  },
+  {
+    "name": "--mmproj-auto",
+    "description": "Habilita uso automático de projetor multimodal quando disponível. O servidor busca e carrega automaticamente o projetor correspondente ao modelo carregado.",
+    "when_use": "Use quando deseja habilitar capacidades multimodais automaticamente sem especificar manualmente o caminho ou URL do projetor.",
+    "when_avoid": "Evite quando precisa de controle preciso sobre qual projetor utilizar ou quando o modelo não possui projeção multimodal disponível.",
+    "impact_cpu": "low",
+    "impact_gpu": "low",
+    "impact_ram": "medium",
+    "impact_vram": "medium",
+    "impact_speed": "low",
+    "impact_quality": "medium"
+  },
+  {
+    "name": "--mmproj-offload",
+    "description": "Habilita offloading para GPU do projetor multimodal. Permite que as operações de projeção visual sejam executadas na GPU, reduzindo carga na CPU.",
+    "when_use": "Use quando possui GPU disponível e deseja acelerar o processamento de imagens descarregando o projetor para a GPU.",
+    "when_avoid": "Evite quando a VRAM está insuficiente ou quando utiliza apenas CPU. Evite em sistemas com GPUs integradas com memória compartilhada limitada.",
+    "impact_cpu": "low",
+    "impact_gpu": "high",
+    "impact_ram": "low",
+    "impact_vram": "medium",
+    "impact_speed": "high",
+    "impact_quality": "none"
+  },
+  {
+    "name": "--image-min-tokens",
+    "description": "Define o número mínimo de tokens que cada imagem pode ocupar. Utilizado em modelos de visão com resolução dinâmica para controlar a granularidade da tokenização de imagens.",
+    "when_use": "Use quando deseja forçar um número mínimo de tokens para imagens, garantindo que imagens simples não sejam representadas com poucos tokens.",
+    "when_avoid": "Evite alterar este valor sem necessidade, pois o padrão do modelo geralmente é otimizado. Valores muito altos podem desperdiçar tokens e reduzir contexto disponível.",
+    "impact_cpu": "low",
+    "impact_gpu": "none",
+    "impact_ram": "low",
+    "impact_vram": "low",
+    "impact_speed": "low",
+    "impact_quality": "medium"
+  },
+  {
+    "name": "--image-max-tokens",
+    "description": "Define o número máximo de tokens que cada imagem pode ocupar. Utilizado em modelos de visão com resolução dinâmica para limitar o consumo de contexto por imagem.",
+    "when_use": "Use quando deseja limitar a quantidade de tokens que uma imagem pode consumir, preservando espaço de contexto para o texto.",
+    "when_avoid": "Evite definir valores muito baixos, pois isso pode reduzir a qualidade da representação visual. Valores inadequados podem causar perda de detalhes em imagens complexas.",
+    "impact_cpu": "low",
+    "impact_gpu": "none",
+    "impact_ram": "low",
+    "impact_vram": "low",
+    "impact_speed": "medium",
+    "impact_quality": "medium"
+  },
+  {
+    "name": "--mtmd-batch-max-tokens",
+    "description": "Define o número máximo de tokens de imagem por lote ao codificar imagens. Controla quantos tokens de imagem são processados simultaneamente durante a codificação do encoder visual.",
+    "when_use": "Use quando possui múltiplas imagens e deseja controlar o consumo de memória durante a codificação, ou quando enfrenta problemas de memória com muitas imagens.",
+    "when_avoid": "Evite definir valores muito baixos que causem gargalos de processamento. Valores muito altos podem exceder a memória disponível durante a codificação.",
+    "impact_cpu": "medium",
+    "impact_gpu": "medium",
+    "impact_ram": "medium",
+    "impact_vram": "low",
+    "impact_speed": "medium",
+    "impact_quality": "none"
+  }
+]

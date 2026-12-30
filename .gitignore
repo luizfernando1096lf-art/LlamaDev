@@ -1,0 +1,41 @@
+# Rust
+/target/
+**/*.rs.bk
+*.pdb
+
+# .NET / WPF
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+/ui/**/bin/
+/ui/**/obj/
+_release/
+/ui/_release/
+*.nupkg
+
+# Runtime and test artifacts
+.llamadev/
+/tmp/
+test_output.txt
+test_results.txt
+*.bak
+*.tmp
+*.tmp.*
+
+# Local scratch and unpublished scaffolding
+/projetos/
+/tests/
+/migrations/
+/proto/
+/LlamaDev/
+/Hello.cs
+/Leia a documentação existente antes.txt
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

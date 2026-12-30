@@ -1,0 +1,21 @@
+[package]
+name = "llamadev-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "LlamaDev CLI - Demo entry point"
+
+[[bin]]
+name = "llamadev"
+path = "src/main.rs"
+
+[dependencies]
+llamadev-orchestrator.workspace = true
+llamadev-connector.workspace = true
+llamadev-common.workspace = true
+tokio.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+llamadev-patch.workspace = true

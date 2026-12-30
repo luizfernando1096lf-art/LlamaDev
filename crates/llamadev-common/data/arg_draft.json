@@ -1,0 +1,86 @@
+[
+  {
+    "name": "--model-draft",
+    "description": "Caminho para o modelo draft usado em decodificação especulativa, onde um modelo menor gera tokens candidatos que são verificados pelo modelo principal.",
+    "when_use": "Quando deseja acelerar significativamente a inferência usando speculative decoding com um modelo draft menor e mais rápido disponível localmente.",
+    "when_avoid": "Quando não possui um modelo draft compatível ou quando a memória disponível é insuficiente para carregar dois modelos simultaneamente.",
+    "impact_cpu": "low",
+    "impact_gpu": "medium",
+    "impact_ram": "high",
+    "impact_vram": "high",
+    "impact_speed": "high",
+    "impact_quality": "low"
+  },
+  {
+    "name": "--hf-repo-draft",
+    "description": "Repositório Hugging Face de onde baixar automaticamente o modelo draft para decodificação especulativa.",
+    "when_use": "Quando deseja utilizar um modelo draft hospedado no Hugging Face sem precisar baixar manualmente.",
+    "when_avoid": "Quando já possui o modelo draft local ou quando a conexão com a internet é limitada.",
+    "impact_cpu": "low",
+    "impact_gpu": "none",
+    "impact_ram": "low",
+    "impact_vram": "none",
+    "impact_speed": "low",
+    "impact_quality": "none"
+  },
+  {
+    "name": "--threads-draft",
+    "description": "Número de threads CPU para geração de tokens pelo modelo draft.",
+    "when_use": "Quando deseja otimizar o uso de CPU para o modelo draft, especialmente quando o modelo draft é executado apenas na CPU.",
+    "when_avoid": "Quando o modelo draft está totalmente na GPU ou quando deseja usar os threads padrão do sistema.",
+    "impact_cpu": "high",
+    "impact_gpu": "none",
+    "impact_ram": "low",
+    "impact_vram": "none",
+    "impact_speed": "medium",
+    "impact_quality": "none"
+  },
+  {
+    "name": "--n-gpu-layers-draft",
+    "description": "Número de camadas do modelo draft a serem carregadas na VRAM do GPU para processamento acelerado.",
+    "when_use": "Quando possui VRAM disponível e deseja acelerar a geração de tokens draft usando o GPU.",
+    "when_avoid": "Quando a VRAM está limitada ou quando o modelo draft é pequeno o suficiente para rodar eficientemente na CPU.",
+    "impact_cpu": "low",
+    "impact_gpu": "high",
+    "impact_ram": "low",
+    "impact_vram": "high",
+    "impact_speed": "high",
+    "impact_quality": "none"
+  },
+  {
+    "name": "--device-draft",
+    "description": "Dispositivos específicos para offloading do modelo draft, permitindo distribuir camadas entre múltiplos GPUs.",
+    "when_use": "Quando possui múltiplos GPUs e deseja distribuir a carga do modelo draft entre eles.",
+    "when_avoid": "Quando possui apenas um GPU ou quando o modelo draft é executado na CPU.",
+    "impact_cpu": "low",
+    "impact_gpu": "medium",
+    "impact_ram": "low",
+    "impact_vram": "medium",
+    "impact_speed": "medium",
+    "impact_quality": "none"
+  },
+  {
+    "name": "--cache-type-k-draft",
+    "description": "Tipo de dado do cache KV para chaves (K) no modelo draft, afetando precisão e uso de memória.",
+    "when_use": "Quando deseja reduzir o consumo de memória do cache KV do modelo draft aceitando alguma perda de precisão.",
+    "when_avoid": "Quando a precisão do modelo draft é crítica ou quando há memória suficiente para o tipo padrão.",
+    "impact_cpu": "low",
+    "impact_gpu": "low",
+    "impact_ram": "medium",
+    "impact_vram": "medium",
+    "impact_speed": "medium",
+    "impact_quality": "low"
+  },
+  {
+    "name": "--cache-type-v-draft",
+    "description": "Tipo de dado do cache KV para valores (V) no modelo draft, afetando precisão e uso de memória.",
+    "when_use": "Quando deseja otimizar o consumo de memória do cache KV do modelo draft para valores.",
+    "when_avoid": "Quando a qualidade das saídas do modelo draft é prioritária ou quando há memória disponível.",
+    "impact_cpu": "low",
+    "impact_gpu": "low",
+    "impact_ram": "medium",
+    "impact_vram": "medium",
+    "impact_speed": "medium",
+    "impact_quality": "low"
+  }
+]

@@ -1,0 +1,444 @@
+<UserControl x:Class="LlamaDev.UI.Views.ModelsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="900">
+    <Grid Background="{StaticResource ContentBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="24,20,24,0">
+            <TextBlock x:Name="TxtTitle" Text="Models" Style="{StaticResource PageTitle}"/>
+            <TextBlock x:Name="TxtSubtitle" Text="Manage GGUF models for llama.cpp inference" Style="{StaticResource PageSubtitle}"/>
+        </StackPanel>
+
+        <!-- Toolbar -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="24,0,24,12" Padding="14,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Click="OnAddModel" Style="{StaticResource ActionButton}"
+                        Padding="12,7" Margin="0,0,12,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE710;" FontFamily="Segoe MDL2 Assets" FontSize="12"
+                                   VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="TxtAddModelLabel" Text="Add Model" FontSize="12" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Grid Grid.Column="1" Margin="0,0,12,0">
+                    <TextBox x:Name="TxtSearch" Padding="10,7,30,7" FontSize="12"
+                             BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                             Background="{StaticResource CardBackground}"
+                             Foreground="{StaticResource PrimaryForeground}"
+                             VerticalContentAlignment="Center"
+                             TextChanged="OnSearchChanged"/>
+                    <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12"
+                               Foreground="{StaticResource MutedForeground}"
+                               HorizontalAlignment="Right" VerticalAlignment="Center"
+                               Margin="0,0,10,0" IsHitTestVisible="False"/>
+                </Grid>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                    <TextBlock x:Name="TxtModelCount" Text="0 models" FontSize="11.5"
+                               Foreground="{StaticResource MutedForeground}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <Button x:Name="BtnRefresh" Grid.Column="3" Click="OnRefresh" Style="{StaticResource SecondaryButton}"
+                        Padding="10,7" ToolTip="Refresh model list">
+                    <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                               VerticalAlignment="Center"/>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Content Area -->
+        <Grid Grid.Row="2" Margin="24,0,24,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Model List -->
+            <Border Grid.Column="0" Background="{StaticResource CardBackground}"
+                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+                <Grid>
+                    <!-- Empty State -->
+                    <StackPanel x:Name="EmptyState" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                TextBlock.TextAlignment="Center">
+                        <TextBlock Text="&#xE99A;" FontFamily="Segoe MDL2 Assets" FontSize="40"
+                                   Foreground="{StaticResource MutedForeground}" HorizontalAlignment="Center"
+                                   Margin="0,0,0,12" Opacity="0.5"/>
+                        <TextBlock x:Name="TxtEmptyTitle" Text="No models found" FontSize="14" FontWeight="SemiBold"
+                                   Foreground="{StaticResource SecondaryForeground}" HorizontalAlignment="Center"
+                                   Margin="0,0,0,6"/>
+                        <TextBlock x:Name="TxtEmptyHint" Text="Configure a models folder in Settings to get started" FontSize="12"
+                                   Foreground="{StaticResource MutedForeground}" HorizontalAlignment="Center"
+                                   Margin="0,0,0,16"/>
+                        <Border Background="{StaticResource ContentBackground}" CornerRadius="5"
+                                Padding="16,14" MaxWidth="400">
+                            <StackPanel TextBlock.TextAlignment="Left">
+                                <TextBlock x:Name="TxtHowToAdd" Text="How to add models:" FontSize="11.5" FontWeight="SemiBold"
+                                           Foreground="{StaticResource SecondaryForeground}" Margin="0,0,0,8"/>
+                                <TextBlock FontSize="11.5" Foreground="{StaticResource MutedForeground}" LineHeight="22">
+                                    <Run Text="1." FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+                                    <Run x:Name="RunStep1" Text=" Download a GGUF model from Hugging Face"/>
+                                    <LineBreak/>
+                                    <Run Text="2." FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+                                    <Run x:Name="RunStep2" Text=" Place the .gguf file in your models folder"/>
+                                    <LineBreak/>
+                                    <Run Text="3." FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+                                    <Run x:Name="RunStep3" Text=" Click Refresh to scan for new models"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- No Folder Configured State -->
+                    <StackPanel x:Name="NoFolderState" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                TextBlock.TextAlignment="Center" Visibility="Collapsed">
+                        <TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="40"
+                                   Foreground="{StaticResource WarningBrush}" HorizontalAlignment="Center"
+                                   Margin="0,0,0,12" Opacity="0.6"/>
+                        <TextBlock x:Name="TxtNoFolderTitle" Text="Models folder not configured" FontSize="14" FontWeight="SemiBold"
+                                   Foreground="{StaticResource SecondaryForeground}" HorizontalAlignment="Center"
+                                   Margin="0,0,0,6"/>
+                        <TextBlock x:Name="TxtNoFolderHint" Text="Set a models folder in Settings to scan for GGUF files"
+                                   FontSize="12" Foreground="{StaticResource MutedForeground}" HorizontalAlignment="Center"
+                                   Margin="0,0,0,12"/>
+                        <Button Click="OnOpenSettings" Style="{StaticResource ActionButton}" Padding="14,7">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="12"
+                                           VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBlock x:Name="TxtOpenSettingsLabel" Text="Open Settings" FontSize="12" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Model List -->
+                    <ListView x:Name="ModelList" BorderThickness="0" Background="Transparent"
+                              Visibility="Collapsed" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                              SelectionChanged="ModelList_SelectionChanged">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn x:Name="ColName" Header="Name" Width="200">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" Margin="4,2">
+                                                <TextBlock Text="&#xE99A;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="SemiBold"
+                                                               Foreground="{StaticResource PrimaryForeground}" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding FileName}" FontSize="10.5"
+                                                               Foreground="{StaticResource MutedForeground}" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn x:Name="ColArch" Header="Architecture" Width="90">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Architecture}" FontSize="12"
+                                                       Foreground="{StaticResource SecondaryForeground}" Margin="4,2"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn x:Name="ColQuant" Header="Quant" Width="75">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{StaticResource AccentLight}" CornerRadius="3"
+                                                    Padding="5,2" HorizontalAlignment="Left" Margin="4,2">
+                                                <TextBlock Text="{Binding Quantization}" FontSize="10.5" FontWeight="SemiBold"
+                                                           Foreground="{StaticResource AccentBrush}"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn x:Name="ColSize" Header="Size" Width="70">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding SizeDisplay}" FontSize="12"
+                                                       Foreground="{StaticResource SecondaryForeground}" Margin="4,2"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn x:Name="ColModified" Header="Modified" Width="100">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding ModifiedDisplay}" FontSize="11"
+                                                       Foreground="{StaticResource SecondaryForeground}" Margin="4,2"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Width="30">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="12"
+                                                       Foreground="{StaticResource SuccessBrush}" VerticalAlignment="Center"
+                                                       Margin="4,2" ToolTip="Default model"
+                                                       Visibility="{Binding IsDefaultVisibility}"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+
+                    <!-- Loading State -->
+                    <StackPanel x:Name="LoadingState" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                Visibility="Collapsed">
+                        <TextBlock x:Name="TxtScanning" Text="Scanning for models..." FontSize="13"
+                                   Foreground="{StaticResource MutedForeground}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Right: Details Panel -->
+            <Border x:Name="DetailsPanel" Grid.Column="1" Width="320" Margin="12,0,0,0"
+                    Background="{StaticResource CardBackground}"
+                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6"
+                    Visibility="Collapsed">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0">
+                    <StackPanel Margin="16,14">
+                        <!-- Header -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="&#xE99A;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                       Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock x:Name="TxtDetailsTitle" Text="Model Details" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{StaticResource PrimaryForeground}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Name -->
+                        <TextBlock x:Name="LblDetailName" Text="Name" FontSize="10.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="DetailName" Text="" FontSize="12.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryForeground}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="TxtDetailNameDesc" Text="Display name extracted from the filename"
+                                   FontSize="10" Foreground="{StaticResource MutedForeground}" Margin="0,0,0,12"/>
+
+                        <!-- File -->
+                        <TextBlock x:Name="LblDetailFile" Text="File" FontSize="10.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="DetailFile" Text="" FontSize="11.5"
+                                   Foreground="{StaticResource SecondaryForeground}" TextWrapping="Wrap" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="TxtDetailFileDesc" Text="Original GGUF filename on disk" FontSize="10"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,12"/>
+
+                        <!-- Size -->
+                        <TextBlock x:Name="LblDetailSize" Text="Size" FontSize="10.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="DetailSize" Text="" FontSize="12.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryForeground}" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="DetailSizeBytes" Text="" FontSize="10.5"
+                                   Foreground="{StaticResource SecondaryForeground}" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="TxtDetailSizeDesc" Text="File size determines RAM/VRAM needed to load the model" FontSize="10"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,12"/>
+
+                        <!-- Architecture -->
+                        <TextBlock x:Name="LblDetailArch" Text="Architecture" FontSize="10.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,3"/>
+                        <Border Background="{StaticResource AccentLight}" CornerRadius="3"
+                                Padding="8,4" HorizontalAlignment="Left" Margin="0,0,0,3">
+                            <TextBlock x:Name="DetailArch" Text="" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{StaticResource AccentBrush}"/>
+                        </Border>
+                        <TextBlock x:Name="TxtDetailArchDesc" Text="Model family (LLaMA, Mistral, Phi, Gemma, etc.)" FontSize="10"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,12"/>
+
+                        <!-- Quantization -->
+                        <TextBlock x:Name="LblDetailQuant" Text="Quantization" FontSize="10.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,3"/>
+                        <Border Background="{StaticResource AccentLight}" CornerRadius="3"
+                                Padding="8,4" HorizontalAlignment="Left" Margin="0,0,0,3">
+                            <TextBlock x:Name="DetailQuant" Text="" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{StaticResource AccentBrush}"/>
+                        </Border>
+                        <TextBlock x:Name="TxtDetailQuantDesc" Text="Compression level (Q4_K_M = balanced, Q8_0 = high quality)" FontSize="10"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,12"/>
+
+                        <!-- Max Context -->
+                        <TextBlock x:Name="LblDetailContext" Text="Max Context" FontSize="10.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="DetailContext" Text="Not available" FontSize="12"
+                                   Foreground="{StaticResource SecondaryForeground}" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="TxtDetailContextDesc" Text="Maximum token window (requires metadata in GGUF file)" FontSize="10"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,12"/>
+
+                        <!-- Backend -->
+                        <TextBlock x:Name="LblDetailBackend" Text="Backend" FontSize="10.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="DetailBackend" Text="llama.cpp" FontSize="12"
+                                   Foreground="{StaticResource SecondaryForeground}" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="TxtDetailBackendDesc" Text="All GGUF models work with llama.cpp backend" FontSize="10"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,12"/>
+
+                        <!-- Location -->
+                        <TextBlock x:Name="LblDetailLocation" Text="Location" FontSize="10.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="DetailPath" Text="" FontSize="10.5"
+                                   Foreground="{StaticResource SecondaryForeground}" TextWrapping="Wrap" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="TxtDetailLocationDesc" Text="Full path to the GGUF file on disk" FontSize="10"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,12"/>
+
+                        <!-- Hash -->
+                        <TextBlock x:Name="LblDetailHash" Text="Hash (SHA-256)" FontSize="10.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="DetailHash" Text="Click to compute" FontSize="11"
+                                   Foreground="{StaticResource AccentBrush}" Cursor="Hand"
+                                   MouseLeftButtonDown="OnHashClick" TextWrapping="Wrap" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="TxtDetailHashDesc" Text="Verify model integrity (large files may take a moment)" FontSize="10"
+                                   Foreground="{StaticResource MutedForeground}" Margin="0,0,0,12"/>
+
+                        <!-- Compatibility Section -->
+                        <Border x:Name="CompatSection" Visibility="Collapsed" Margin="0,8,0,0"
+                                Background="{StaticResource ContentBackground}" CornerRadius="5" Padding="12,10">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtCompatTitle" Text="Compatibility" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{StaticResource SecondaryForeground}" Margin="0,0,0,8"/>
+
+                                <!-- Overall Status -->
+                                <Border x:Name="CompatOverall" CornerRadius="4" Padding="10,8" Margin="0,0,0,8">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="CompatIcon" Text="" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                                   VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <StackPanel>
+                                            <TextBlock x:Name="CompatStatus" Text="" FontSize="12" FontWeight="SemiBold"
+                                                       VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="CompatSummary" Text="" FontSize="10.5"
+                                                       Foreground="{StaticResource MutedForeground}" Margin="0,2,0,0"
+                                                       TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Backend Check -->
+                                <StackPanel Margin="0,0,0,6">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                        <TextBlock x:Name="TxtCompatBackendLabel" Text="Backend: " FontSize="10.5" Foreground="{StaticResource MutedForeground}"/>
+                                        <TextBlock x:Name="CompatBackend" Text="" FontSize="10.5" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="CompatBackendDesc" Text="" FontSize="9.5"
+                                               Foreground="{StaticResource MutedForeground}" TextWrapping="Wrap"/>
+                                </StackPanel>
+
+                                <!-- Format Check -->
+                                <StackPanel Margin="0,0,0,6">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                        <TextBlock x:Name="TxtCompatFormatLabel" Text="Format: " FontSize="10.5" Foreground="{StaticResource MutedForeground}"/>
+                                        <TextBlock x:Name="CompatFormat" Text="" FontSize="10.5" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="CompatFormatDesc" Text="" FontSize="9.5"
+                                               Foreground="{StaticResource MutedForeground}" TextWrapping="Wrap"/>
+                                </StackPanel>
+
+                                <!-- Architecture Check -->
+                                <StackPanel Margin="0,0,0,6">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                        <TextBlock x:Name="TxtCompatArchLabel" Text="Architecture: " FontSize="10.5" Foreground="{StaticResource MutedForeground}"/>
+                                        <TextBlock x:Name="CompatArch" Text="" FontSize="10.5" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="CompatArchDesc" Text="" FontSize="9.5"
+                                               Foreground="{StaticResource MutedForeground}" TextWrapping="Wrap"/>
+                                </StackPanel>
+
+                                <!-- Version Check -->
+                                <StackPanel Margin="0,0,0,2">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                        <TextBlock x:Name="TxtCompatVersionLabel" Text="Version: " FontSize="10.5" Foreground="{StaticResource MutedForeground}"/>
+                                        <TextBlock x:Name="CompatVersion" Text="" FontSize="10.5" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="CompatVersionDesc" Text="" FontSize="9.5"
+                                               Foreground="{StaticResource MutedForeground}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Default Badge -->
+                        <Border x:Name="DetailDefaultBadge" Visibility="Collapsed" Margin="0,4,0,0"
+                                Background="{StaticResource SuccessLight}" CornerRadius="4" Padding="10,6">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="11"
+                                           Foreground="{StaticResource SuccessBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBlock x:Name="TxtDefaultBadge" Text="Default model" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{StaticResource SuccessBrush}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- No Selection State (right panel placeholder) -->
+            <Border x:Name="NoSelectionPanel" Grid.Column="1" Width="320" Margin="12,0,0,0"
+                    Background="{StaticResource CardBackground}"
+                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6"
+                    Visibility="Visible">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" TextBlock.TextAlignment="Center">
+                    <TextBlock Text="&#xE793;" FontFamily="Segoe MDL2 Assets" FontSize="32"
+                               Foreground="{StaticResource MutedForeground}" HorizontalAlignment="Center"
+                               Margin="0,0,0,10" Opacity="0.4"/>
+                    <TextBlock x:Name="TxtSelectModel" Text="Select a model" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{StaticResource SecondaryForeground}" HorizontalAlignment="Center"
+                               Margin="0,0,0,4"/>
+                    <TextBlock x:Name="TxtClickToView" Text="Click on a model to view its details" FontSize="11"
+                               Foreground="{StaticResource MutedForeground}" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Action Buttons -->
+        <Border Grid.Row="2" Margin="24,0,24,20" VerticalAlignment="Bottom">
+            <Border Style="{StaticResource CardBorder}" Padding="14,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" x:Name="TxtSelectedInfo" Text=""
+                               FontSize="11.5" Foreground="{StaticResource MutedForeground}"
+                               VerticalAlignment="Center"/>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button x:Name="BtnSetDefault" Click="OnSetDefault" Style="{StaticResource SecondaryButton}"
+                                Padding="12,6" Margin="0,0,8,0" IsEnabled="False">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="11"
+                                           VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <TextBlock x:Name="TxtSetDefaultLabel" Text="Set Default" FontSize="11.5" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnOpenFolder" Click="OnOpenFolder" Style="{StaticResource SecondaryButton}"
+                                Padding="12,6" Margin="0,0,8,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="11"
+                                           VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <TextBlock x:Name="TxtOpenFolderLabel" Text="Open Folder" FontSize="11.5" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnRemove" Click="OnRemove" Style="{StaticResource SecondaryButton}"
+                                Padding="12,6" IsEnabled="False">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="11"
+                                           VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <TextBlock x:Name="TxtRemoveLabel" Text="Remove" FontSize="11.5" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>

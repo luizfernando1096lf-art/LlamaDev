@@ -1,0 +1,87 @@
+name: Bug report
+description: Report a reproducible bug in LlamaDev
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill in as much detail as possible.
+        Do not include secrets, API keys, or private file contents.
+
+  - type: input
+    id: version
+    attributes:
+      label: LlamaDev version
+      description: Found in the About dialog, Diagnostics page, or `llamadev --version`.
+      placeholder: "1.3.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Rust backend / CLI
+        - WPF UI (Chat)
+        - WPF UI (Agent)
+        - WPF UI (Workspace / Models / Server)
+        - WPF UI (Settings / Profiles / Wizard)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Configure ...
+        2. Open ...
+        3. Click ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and screenshots
+      description: Paste relevant log lines (redact any sensitive data) or attach screenshots.
+      render: text
+    validations:
+      required: false
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Windows version, .NET runtime, Rust version (if building), and llama.cpp build.
+      placeholder: "Windows 11 24H2, .NET 8.0.x, llama.cpp bXXXX"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed secrets and private data from logs and screenshots.
+          required: true

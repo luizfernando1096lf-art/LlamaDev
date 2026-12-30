@@ -1,0 +1,110 @@
+[
+    {
+        "name": "--verbose",
+        "description": "Ativa a saída detalhada do servidor, exibindo informações extensas sobre o processamento, carregamento de modelos e operações internas.",
+        "when_use": "Use para depurar problemas de configuração, verificar se o modelo está sendo carregado corretamente ou identificar gargalos no processamento.",
+        "when_avoid": "Evite em produção ou quando não precisar de diagnósticos, pois gera uma quantidade excessiva de saída que dificulta a leitura.",
+        "impact_cpu": "low",
+        "impact_gpu": "none",
+        "impact_ram": "none",
+        "impact_vram": "none",
+        "impact_speed": "low",
+        "impact_quality": "none"
+    },
+    {
+        "name": "--verbosity",
+        "description": "Define o nível de severidade para mensagens de log: 0=genérico, 1=erro, 2=aviso, 3=info, 4=rastreamento, 5=depuração.",
+        "when_use": "Use para controlar a granularidade dos logs, filtrando apenas mensagens de severidade igual ou superior ao nível especificado.",
+        "when_avoid": "Evite níveis muito altos (4-5) em ambientes de produção, pois geram volume excessivo de logs e podem impactar o desempenho.",
+        "impact_cpu": "none",
+        "impact_gpu": "none",
+        "impact_ram": "none",
+        "impact_vram": "none",
+        "impact_speed": "none",
+        "impact_quality": "none"
+    },
+    {
+        "name": "--log-disable",
+        "description": "Desabilita completamente o sistema de logging, suprimindo todas as mensagens de saída do servidor.",
+        "when_use": "Use em ambientes de produção estáveis onde o logs não são necessários e deseja maximizar o desempenho.",
+        "when_avoid": "Evite durante depuração ou desenvolvimento, pois dificulta a identificação de erros e problemas de configuração.",
+        "impact_cpu": "low",
+        "impact_gpu": "none",
+        "impact_ram": "none",
+        "impact_vram": "none",
+        "impact_speed": "low",
+        "impact_quality": "none"
+    },
+    {
+        "name": "--log-file",
+        "description": "Redireciona todas as mensagens de log para um arquivo especificado em vez do terminal, facilitando análise posterior.",
+        "when_use": "Use para manter registros persistentes de execução, depuração remota ou auditoria de operações do servidor.",
+        "when_avoid": "Evite em sistemas com disco limitado ou quando não houver necessidade de registros históricos de logs.",
+        "impact_cpu": "low",
+        "impact_gpu": "none",
+        "impact_ram": "low",
+        "impact_vram": "none",
+        "impact_speed": "low",
+        "impact_quality": "none"
+    },
+    {
+        "name": "--log-colors",
+        "description": "Controla o uso de cores nas mensagens de log: 'on' ativa cores, 'desativa', 'auto' detecta automaticamente o suporte do terminal.",
+        "when_use": "Use 'on' ou 'auto' para facilitar a leitura visual de logs no terminal durante depuração interativa.",
+        "when_avoid": "Use 'off' ou 'auto' ao gravar logs em arquivos, pois códigos de cores ANSI poluem o conteúdo.",
+        "impact_cpu": "none",
+        "impact_gpu": "none",
+        "impact_ram": "none",
+        "impact_vram": "none",
+        "impact_speed": "none",
+        "impact_quality": "none"
+    },
+    {
+        "name": "--log-prefix",
+        "description": "Adiciona um prefixo identificador (geralmente o nome do módulo) em cada mensagem de log para facilitar a rastreabilidade.",
+        "when_use": "Use em ambientes com múltiplos módulos ou componentes para identificar rapidamente a origem de cada mensagem de log.",
+        "when_avoid": "Evite quando o volume de logs é alto e o prefixo adiciona ruído visual sem benefício claro.",
+        "impact_cpu": "none",
+        "impact_gpu": "none",
+        "impact_ram": "none",
+        "impact_vram": "none",
+        "impact_speed": "none",
+        "impact_quality": "none"
+    },
+    {
+        "name": "--log-timestamps",
+        "description": "Inclui marcas de tempo (timestamps) em cada mensagem de log, indicando a data e hora exatas de cada evento registrado.",
+        "when_use": "Use para correlacionar eventos temporais, medir latências e depurar problemas de ordenação em logs.",
+        "when_avoid": "Evite quando os timestamps não são necessários e deseja manter a saída de logs mais limpa e compacta.",
+        "impact_cpu": "none",
+        "impact_gpu": "none",
+        "impact_ram": "none",
+        "impact_vram": "none",
+        "impact_speed": "none",
+        "impact_quality": "none"
+    },
+    {
+        "name": "--log-prompts-dir",
+        "description": "Salva os prompts completos enviados ao modelo em um diretório especificado para fins de depuração; desativado por padrão.",
+        "when_use": "Use para inspecionar exatamente o que foi enviado ao modelo, útil para validar formatação de prompts e diagnosticar comportamento inesperado.",
+        "when_avoid": "Evite em produção ou com dados sensíveis, pois expõe o conteúdo completo dos prompts em disco e consome espaço.",
+        "impact_cpu": "low",
+        "impact_gpu": "none",
+        "impact_ram": "low",
+        "impact_vram": "none",
+        "impact_speed": "low",
+        "impact_quality": "none"
+    },
+    {
+        "name": "--offline",
+        "description": "Modo offline: força o uso exclusivo do cache local e impede qualquer acesso à rede, bloqueando download de modelos e atualizações.",
+        "when_use": "Use em ambientes sem conectividade de rede ou quando deseja garantir que nenhuma requisição externa seja realizada por segurança.",
+        "when_avoid": "Evite quando precisar baixar modelos, embeddings ou recursos externos, pois todas as tentativas de rede serão bloqueadas.",
+        "impact_cpu": "none",
+        "impact_gpu": "none",
+        "impact_ram": "none",
+        "impact_vram": "none",
+        "impact_speed": "none",
+        "impact_quality": "none"
+    }
+]

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/luizfernando1096lf-art/LlamaDev/discussions
+    about: Ask a question or start a discussion about LlamaDev.
+  - name: Security vulnerabilities
+    url: https://github.com/luizfernando1096lf-art/LlamaDev/security/advisories/new
+    about: Report a security issue privately. Do not open a public issue.

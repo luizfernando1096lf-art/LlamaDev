@@ -1,0 +1,57 @@
+name: Feature request
+description: Suggest a new feature or improvement for LlamaDev
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your idea! Please describe the problem you want to solve before the solution.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like LlamaDev to do?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Rust backend / CLI
+        - WPF UI (Chat)
+        - WPF UI (Agent)
+        - WPF UI (Workspace / Models / Server)
+        - WPF UI (Settings / Profiles / Wizard)
+        - Documentation / Tooling
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: This request stays within the local-first, llama.cpp-powered scope of the project.
+          required: true

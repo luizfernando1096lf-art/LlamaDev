@@ -1,0 +1,11 @@
+[package]
+name = "llamadev-workspace"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Workspace management for LlamaDev"
+
+[dependencies]
+llamadev-common.workspace = true
+llamadev-permission.workspace = true
+anyhow.workspace = true

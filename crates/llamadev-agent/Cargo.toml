@@ -1,0 +1,24 @@
+[package]
+name = "llamadev-agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Agent Engine - Core orchestrator for LlamaDev"
+
+[dependencies]
+llamadev-common.workspace = true
+llamadev-workspace.workspace = true
+llamadev-context.workspace = true
+llamadev-prompt.workspace = true
+llamadev-connector.workspace = true
+llamadev-patch.workspace = true
+llamadev-build.workspace = true
+llamadev-planner.workspace = true
+llamadev-executor.workspace = true
+llamadev-orchestrator.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+uuid.workspace = true

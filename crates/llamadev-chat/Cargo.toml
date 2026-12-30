@@ -1,0 +1,18 @@
+[package]
+name = "llamadev-chat"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Minimal chat flow for LlamaDev"
+
+[dependencies]
+llamadev-common.workspace = true
+llamadev-prompt.workspace = true
+llamadev-connector.workspace = true
+llamadev-context.workspace = true
+llamadev-workspace.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+uuid.workspace = true

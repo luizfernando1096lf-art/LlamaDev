@@ -1,0 +1,100 @@
+<UserControl x:Class="LlamaDev.UI.Views.DebugTimelineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="300" d:DesignWidth="400">
+    <Border Background="{StaticResource CardBackground}"
+            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+            CornerRadius="0">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Padding="14,8" Background="{StaticResource CardBackground}"
+                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="TxtDebugTitle" Text="Debug Pipeline"
+                               FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource SecondaryForeground}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" x:Name="TxtDebugSubtitle"
+                               FontSize="10" Foreground="{StaticResource MutedForeground}"
+                               VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <Button Grid.Column="2" x:Name="BtnDebugClose" Click="OnDebugClose"
+                            Background="Transparent" BorderThickness="0" Padding="4,2"
+                            Cursor="Hand" ToolTip="Close">
+                        <TextBlock Text="&#xE106;" FontFamily="Segoe MDL2 Assets" FontSize="10"
+                                   Foreground="{StaticResource MutedForeground}"/>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Steps List -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="220" Padding="14,10">
+                <ItemsControl x:Name="StepsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="20"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Status icon -->
+                                <TextBlock Grid.Column="0" Text="{Binding StatusIcon}"
+                                           FontFamily="Segoe MDL2 Assets" FontSize="11"
+                                           Foreground="{Binding StatusColor}"
+                                           VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+                                <!-- Step name -->
+                                <TextBlock Grid.Column="1" Text="{Binding Name}"
+                                           FontSize="10.5" FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryForeground}"
+                                           VerticalAlignment="Center" Margin="6,0,0,0"/>
+
+                                <!-- Elapsed -->
+                                <TextBlock Grid.Column="2" Text="{Binding Elapsed}"
+                                           FontSize="10" Foreground="{StaticResource MutedForeground}"
+                                           VerticalAlignment="Center" Margin="8,0,0,0"
+                                           HorizontalAlignment="Left"/>
+
+                                <!-- Error indicator -->
+                                <TextBlock Grid.Column="3" Text="{Binding Error}"
+                                           FontSize="9" Foreground="{StaticResource ErrorBrush}"
+                                           VerticalAlignment="Center" TextWrapping="Wrap"
+                                           MaxWidth="180" TextTrimming="CharacterEllipsis"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Footer: Total time -->
+            <Border Grid.Row="2" Padding="14,6" Background="{StaticResource CardBackground}"
+                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="TxtDebugStepsCount" FontSize="10"
+                               Foreground="{StaticResource MutedForeground}" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" x:Name="TxtDebugTotalTime" FontSize="10"
+                               Foreground="{StaticResource MutedForeground}" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>
