@@ -93,7 +93,9 @@ repositório, com correção de bugs, limpeza de lints e preparação para GitHu
 - PRs do Dependabot: #1 (setup-dotnet 4→6), #2 (checkout 4→7), #3 (reqwest
   0.12→0.13), #5 (futures-util 0.3.33→0.34), #6 (toml 0.8→1.2), #7
   (tracing-subscriber 0.3.23→0.24) e #8 (rustls 0.23.42→0.49) mergeados com CI
-  verde; #4 (uuid 1.24→1.30) rebaseado e mergeado em seguida.
+  verde; #4 (uuid 1.24→1.30) foi substituído pelo PR agrupado #9 (uuid +
+  serde, serde_json, tokio, async-trait, thiserror, anyhow e chrono em
+  minor/patch), também mergeado com CI verde.
 - Dependabot configurado para agrupar atualizações minor/patch por ecossistema
   (Cargo, NuGet, GitHub Actions); majors continuam em PRs individuais.
 - Badges adicionados ao README (CI, licença MIT, Rust 1.91+, .NET 8, versão).
