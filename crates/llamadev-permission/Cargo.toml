@@ -10,7 +10,6 @@ description = "Permission Manager for LlamaDev — controls sensitive operations
 serde.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
-anyhow.workspace = true
 thiserror.workspace = true
 uuid.workspace = true
 chrono.workspace = true

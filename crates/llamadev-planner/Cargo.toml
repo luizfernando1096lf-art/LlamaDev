@@ -7,8 +7,6 @@ rust-version.workspace = true
 description = "Planner - Converts user objectives into structured execution plans"
 
 [dependencies]
-llamadev-common.workspace = true
-anyhow.workspace = true
 tracing.workspace = true
 uuid.workspace = true
 chrono.workspace = true

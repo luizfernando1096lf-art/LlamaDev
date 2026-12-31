@@ -7,6 +7,5 @@ rust-version.workspace = true
 description = "Workspace management for LlamaDev"
 
 [dependencies]
-llamadev-common.workspace = true
 llamadev-permission.workspace = true
 anyhow.workspace = true

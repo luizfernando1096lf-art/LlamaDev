@@ -7,13 +7,8 @@ rust-version.workspace = true
 description = "Patch Engine for LlamaDev"
 
 [dependencies]
-llamadev-common.workspace = true
 llamadev-permission.workspace = true
 anyhow.workspace = true
-async-trait.workspace = true
-tokio.workspace = true
-tracing.workspace = true
 
 [dev-dependencies]
 uuid.workspace = true
-

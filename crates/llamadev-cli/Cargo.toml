@@ -15,7 +15,6 @@ llamadev-orchestrator.workspace = true
 llamadev-connector.workspace = true
 llamadev-common.workspace = true
 tokio.workspace = true
-anyhow.workspace = true
 chrono.workspace = true
 
 [dev-dependencies]
