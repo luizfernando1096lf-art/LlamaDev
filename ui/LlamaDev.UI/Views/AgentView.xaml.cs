@@ -116,7 +116,7 @@ public partial class AgentView : UserControl
                 elapsedMs = (DateTime.UtcNow - started).TotalMilliseconds;
             var live = FormatDuration(elapsedMs);
             UpdateStepDuration(_runningStepNumber, live);
-            TxtStatus.Text = $"Step {_runningStepNumber}/8: {_runningStepName} ({live})";
+            TxtStatus.Text = string.Format(Strings.Agent_StepStatusElapsedFormat, _runningStepNumber, _runningStepName, live);
         }
     }
 
@@ -136,8 +136,8 @@ public partial class AgentView : UserControl
 
         foreach (var stepName in data.CompletedSteps)
         {
-            var details = "Completed";
-            if (stepName == "Create Plan" && !string.IsNullOrEmpty(data.PlanText))
+            var details = Strings.Agent_Completed;
+            if (stepName == FormatStepName("CreatePlan") && !string.IsNullOrEmpty(data.PlanText))
                 details = data.PlanText;
             _steps.Add(new PipelineStep
             {
@@ -154,7 +154,7 @@ public partial class AgentView : UserControl
             TxtStatus.Text = data.CurrentStep;
             if (!string.IsNullOrEmpty(data.LastError))
             {
-                TxtStatus.Text = $"Error: {data.LastError}";
+                TxtStatus.Text = Strings.Agent_ErrorPrefix + data.LastError;
                 StatusDot.Fill = ColorError;
             }
             else
@@ -194,11 +194,11 @@ public partial class AgentView : UserControl
                     if (data != null && !string.IsNullOrWhiteSpace(data.LastTask))
                         s.Title = data.LastTask.Length > 60 ? data.LastTask.Substring(0, 60) + "…" : data.LastTask;
                     else if (string.IsNullOrWhiteSpace(s.Title))
-                        s.Title = "(sem título)";
+                        s.Title = Strings.Agent_Untitled;
                 }
             }
             HistoryList.ItemsSource = sessions;
-            TxtHistoryCount.Text = $"{sessions.Count} solicitações";
+            TxtHistoryCount.Text = string.Format(Strings.Agent_HistoryCountFormat, sessions.Count);
             // Select current
             var current = sessions.FirstOrDefault(s => s.SessionId == _sessionId);
             if (current != null)
@@ -217,13 +217,13 @@ public partial class AgentView : UserControl
         _sessions.SaveAgentSession(new AgentSessionData
         {
             SessionId = _sessionId,
-            Title = "Nova tarefa",
+            Title = Strings.Agent_NewTaskTitle,
             ModelName = configInit.DefaultModel,
             WorkspacePath = configInit.WorkspacePath
         });
         _steps.Clear();
         TxtInput.Text = "";
-        TxtStatus.Text = "Ready";
+        TxtStatus.Text = Strings.Status_Ready;
         StatusDot.Fill = ColorPending;
         TxtElapsed.Text = "";
         ResultPanel.Visibility = Visibility.Collapsed;
@@ -256,6 +256,7 @@ public partial class AgentView : UserControl
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         Strings.LanguageChanged += OnLanguageChanged;
+        RefreshLocalization();
 
         if (Window.GetWindow(this) is MainWindow mainWindow)
         {
@@ -274,7 +275,7 @@ public partial class AgentView : UserControl
             _sessions.SaveAgentSession(new AgentSessionData
             {
                 SessionId = _sessionId,
-                Title = "Nova tarefa",
+                Title = Strings.Agent_NewTaskTitle,
                 ModelName = configInit.DefaultModel,
                 WorkspacePath = configInit.WorkspacePath
             });
@@ -283,44 +284,63 @@ public partial class AgentView : UserControl
         ReportSessionId();
         _autoSaveTimer.Start();
         RefreshHistory();
-
-        var config = _config.Load();
-        var model = config.DefaultModel;
-        var workspace = config.WorkspacePath;
-
-        if (string.IsNullOrEmpty(model))
-        {
-            TxtModelInfo.Text = "Configure a model in Settings";
-            TxtInput.IsEnabled = false;
-        }
-        else if (string.IsNullOrEmpty(workspace) || !Directory.Exists(workspace))
-        {
-            TxtModelInfo.Text = $"Model: {model} | Configure a workspace in Settings";
-            TxtInput.IsEnabled = false;
-        }
-        else
-        {
-            TxtModelInfo.Text = $"Model: {model} | Workspace: {Path.GetFileName(workspace)}";
-            TxtInput.IsEnabled = true;
+        UpdateModelInfo();
+        if (TxtInput.IsEnabled)
             TxtInput.Focus();
-        }
     }
 
     private void OnLanguageChanged()
     {
         Dispatcher.BeginInvoke(new Action(() =>
         {
-            var config = _config.Load();
-            var model = config.DefaultModel;
-            var workspace = config.WorkspacePath;
-
-            if (string.IsNullOrEmpty(model))
-                TxtModelInfo.Text = "Configure a model in Settings";
-            else if (string.IsNullOrEmpty(workspace) || !Directory.Exists(workspace))
-                TxtModelInfo.Text = $"Model: {model} | Configure a workspace in Settings";
-            else
-                TxtModelInfo.Text = $"Model: {model} | Workspace: {Path.GetFileName(workspace)}";
+            RefreshLocalization();
+            RefreshHistory();
+            UpdateModelInfo();
         }));
+    }
+
+    private void RefreshLocalization()
+    {
+        TxtHistoryHeader.Text = Strings.Agent_History;
+        TxtHistorySubtitle.Text = Strings.Agent_HistorySubtitle;
+        BtnNewTask.Content = Strings.Agent_NewTask;
+        TxtTaskDescription.Text = Strings.Agent_TaskDescription;
+        BtnCancel.Content = Strings.Common_Cancel;
+        BtnRun.Content = Strings.Agent_RunTask;
+        TxtThinking.Text = Strings.Agent_ExecutingPipeline;
+        TxtResultHeader.Text = Strings.Agent_Result;
+        TxtFilesModified.Text = Strings.Agent_FilesModified;
+        TxtEmptyTitle.Text = Strings.Agent_ReadyTitle;
+        TxtEmptyHint.Text = Strings.Agent_ReadyHint;
+        if (!_isRunning)
+        {
+            TxtStatus.Text = Strings.Status_Ready;
+            TxtThinking.Text = Strings.Agent_ExecutingPipeline;
+        }
+        TxtCharCount.Text = string.Format(Strings.Agent_CharsFormat, TxtInput.Text.Trim().Length);
+    }
+
+    private void UpdateModelInfo()
+    {
+        var config = _config.Load();
+        var model = config.DefaultModel;
+        var workspace = config.WorkspacePath;
+
+        if (string.IsNullOrEmpty(model))
+        {
+            TxtModelInfo.Text = Strings.Agent_ConfigureModel;
+            TxtInput.IsEnabled = false;
+        }
+        else if (string.IsNullOrEmpty(workspace) || !Directory.Exists(workspace))
+        {
+            TxtModelInfo.Text = string.Format(Strings.Agent_ModelInfoWorkspaceMissingFormat, model);
+            TxtInput.IsEnabled = false;
+        }
+        else
+        {
+            TxtModelInfo.Text = string.Format(Strings.Agent_ModelInfoFormat, model, Path.GetFileName(workspace));
+            TxtInput.IsEnabled = true;
+        }
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
@@ -345,7 +365,7 @@ public partial class AgentView : UserControl
     private void OnInputChanged(object sender, TextChangedEventArgs e)
     {
         var hasText = TxtInput.Text.Trim().Length > 0;
-        TxtCharCount.Text = $"{TxtInput.Text.Trim().Length} chars";
+        TxtCharCount.Text = string.Format(Strings.Agent_CharsFormat, TxtInput.Text.Trim().Length);
         BtnRun.IsEnabled = hasText && !_isRunning;
     }
 
@@ -369,21 +389,21 @@ public partial class AgentView : UserControl
 
         if (!File.Exists(exePath))
         {
-            ShowResult("Error", "Agent CLI not found. Build llamadev.exe first.", false);
+            ShowResult(Strings.Common_Error, Strings.Agent_CliNotFound, false);
             return;
         }
 
         if (string.IsNullOrEmpty(workspacePath) || !Directory.Exists(workspacePath))
         {
-            ShowResult("Error", "No workspace configured. Set WorkspacePath in Settings.", false);
+            ShowResult(Strings.Common_Error, Strings.Agent_NoWorkspace, false);
             return;
         }
 
         var serverOnline = await ServerProcessService.Instance.ProbeAsync(config);
         if (!serverOnline)
         {
-            ShowResult("Error",
-                $"LLM server is not reachable at {config.ServerHost}:{config.ServerPort}. Start the server in the Server tab and try again.",
+            ShowResult(Strings.Common_Error,
+                string.Format(Strings.Agent_ServerUnreachableFormat, config.ServerHost, config.ServerPort),
                 false);
             return;
         }
@@ -417,7 +437,7 @@ public partial class AgentView : UserControl
                 host = "127.0.0.1";
             var timeoutSecs = config.Timeout > 0 ? config.Timeout : 120;
 
-            TxtStatus.Text = "Executing pipeline...";
+            TxtStatus.Text = Strings.Agent_ExecutingPipeline;
             StatusDot.Fill = ColorRunning;
 
             var psi = new ProcessStartInfo
@@ -507,27 +527,27 @@ public partial class AgentView : UserControl
 
             if (success)
             {
-                ShowResult("Completed", resultText, true);
+                ShowResult(Strings.Agent_Completed, resultText, true);
             }
             else
             {
                 var errorText = stderrBuilder.ToString();
-                ShowResult("Failed", $"Exit code {process.ExitCode}\n{errorText}", false);
+                ShowResult(Strings.Agent_Failed, string.Format(Strings.Agent_ExitCodeFormat, process.ExitCode) + "\n" + errorText, false);
             }
         }
         catch (OperationCanceledException)
         {
             try { KillProcessTree(process); } catch { }
-            ShowResult("Cancelled", "Pipeline was cancelled.", false);
+            ShowResult(Strings.Agent_Cancelled, Strings.Agent_PipelineCancelled, false);
         }
         catch (ObjectDisposedException ex)
         {
-            ShowResult("Error", $"Disposed: {ex.Message}", false);
+            ShowResult(Strings.Common_Error, string.Format(Strings.Agent_DisposedFormat, ex.Message), false);
         }
         catch (Exception ex)
         {
             try { KillProcessTree(process); } catch { }
-            ShowResult("Error", ex.ToString(), false);
+            ShowResult(Strings.Common_Error, ex.ToString(), false);
         }
         finally
         {
@@ -587,15 +607,15 @@ public partial class AgentView : UserControl
             {
                 if (status == "completed")
                 {
-                    TxtStatus.Text = "Pipeline complete";
+                    TxtStatus.Text = Strings.Agent_PipelineComplete;
                     StatusDot.Fill = ColorComplete;
                     TxtElapsed.Text = FormatDuration(elapsedMs);
                 }
                 else if (status == "error")
                 {
                     var error = evt.TryGetProperty("error", out var errEl) && errEl.ValueKind != JsonValueKind.Null
-                        ? errEl.GetString() ?? "Unknown error" : "Unknown error";
-                    TxtStatus.Text = $"Error: {error}";
+                        ? errEl.GetString() ?? Strings.Agent_UnknownError : Strings.Agent_UnknownError;
+                    TxtStatus.Text = Strings.Agent_ErrorPrefix + error;
                     StatusDot.Fill = ColorError;
                 }
                 return;
@@ -606,14 +626,14 @@ public partial class AgentView : UserControl
                 _stepStarted[stepNum] = DateTime.UtcNow;
                 _runningStepNumber = stepNum;
                 _runningStepName = stepName;
-                TxtStatus.Text = $"Step {stepNum}/8: {stepName}";
-                UpdateStep(stepNum, stepName, "Running...", StepIconRunning, ColorRunning, "");
+                TxtStatus.Text = string.Format(Strings.Agent_StepStatusFormat, stepNum, stepName);
+                UpdateStep(stepNum, stepName, Strings.Agent_Running, StepIconRunning, ColorRunning, "");
             }
             else if (status == "running")
             {
                 var live = FormatDuration(elapsedMs);
                 UpdateStepDuration(stepNum, live);
-                TxtStatus.Text = $"Step {stepNum}/8: {stepName} ({live})";
+                TxtStatus.Text = string.Format(Strings.Agent_StepStatusElapsedFormat, stepNum, stepName, live);
             }
             else if (status == "completed")
             {
@@ -627,7 +647,7 @@ public partial class AgentView : UserControl
                 if (kind == "CallLlm")
                 {
                     var chars = detailsEl.TryGetProperty("response_chars", out var rcEl) ? rcEl.GetInt32() : 0;
-                    TxtThinking.Text = $"Response received: {chars} chars in {duration}";
+                    TxtThinking.Text = string.Format(Strings.Agent_ResponseReceivedFormat, chars, duration);
                 }
                 else if (kind == "ApplyPatches")
                 {
@@ -643,14 +663,14 @@ public partial class AgentView : UserControl
             {
                 _runningStepNumber = -1;
                 var error = evt.TryGetProperty("error", out var errEl) && errEl.ValueKind != JsonValueKind.Null
-                    ? errEl.GetString() ?? "" : "Unknown error";
+                    ? errEl.GetString() ?? "" : Strings.Agent_UnknownError;
                 var duration = FormatDuration(elapsedMs);
                 UpdateStep(stepNum, stepName, error, StepIconError, ColorError, duration);
             }
             else if (status == "skipped")
             {
                 _runningStepNumber = -1;
-                UpdateStep(stepNum, stepName, "Skipped", StepIconSkipped, ColorSkipped, "");
+                UpdateStep(stepNum, stepName, Strings.Agent_Skipped, StepIconSkipped, ColorSkipped, "");
             }
                 } catch { }
             }));
@@ -719,15 +739,15 @@ public partial class AgentView : UserControl
     {
         return kind switch
         {
-            "OpenWorkspace" => "Open Workspace",
-            "CreatePlan" => "Create Plan",
-            "ExecutePlan" => "Execute Plan",
-            "BuildContext" => "Build Context",
-            "BuildPrompt" => "Build Prompt",
-            "CallLlm" => "Call LLM",
-            "ApplyPatches" => "Apply Patches",
-            "Build" => "Build",
-            "PipelineComplete" => "Pipeline Complete",
+            "OpenWorkspace" => Strings.Agent_StepOpenWorkspace,
+            "CreatePlan" => Strings.Agent_StepCreatePlan,
+            "ExecutePlan" => Strings.Agent_StepExecutePlan,
+            "BuildContext" => Strings.Agent_StepBuildContext,
+            "BuildPrompt" => Strings.Agent_StepBuildPrompt,
+            "CallLlm" => Strings.Agent_StepCallLlm,
+            "ApplyPatches" => Strings.Agent_StepApplyPatches,
+            "Build" => Strings.Agent_StepBuild,
+            "PipelineComplete" => Strings.Agent_StepPipelineComplete,
             _ => kind
         };
     }
@@ -739,20 +759,20 @@ public partial class AgentView : UserControl
             return kind switch
             {
                 "OpenWorkspace" => data.TryGetProperty("files_found", out var ff) && ff.ValueKind != JsonValueKind.Null
-                    ? $"{ff.GetInt32()} files found" : "Opened",
+                    ? string.Format(Strings.Agent_FilesFoundFormat, ff.GetInt32()) : Strings.Agent_Opened,
                 "CreatePlan" => data.TryGetProperty("task_count", out var tc)
-                    ? $"{tc.GetInt32()} tasks" : "",
+                    ? string.Format(Strings.Agent_TasksFormat, tc.GetInt32()) : "",
                 "ExecutePlan" => data.TryGetProperty("completed_tasks", out var ct) && data.TryGetProperty("failed_tasks", out var ft)
-                    ? $"{ct.GetInt32()}/{ct.GetInt32() + ft.GetInt32()} completed" : "",
+                    ? string.Format(Strings.Agent_TasksCompletedFormat, ct.GetInt32(), ct.GetInt32() + ft.GetInt32()) : "",
                 "BuildContext" => data.TryGetProperty("loaded_files", out var lf)
-                    ? $"{lf.GetInt32()} files loaded" : "",
+                    ? string.Format(Strings.Agent_FilesLoadedFormat, lf.GetInt32()) : "",
                 "BuildPrompt" => data.TryGetProperty("estimated_tokens", out var et)
-                    ? $"~{et.GetInt32()} tokens" : "",
+                    ? string.Format(Strings.Agent_TokensFormat, et.GetInt32()) : "",
                 "CallLlm" => FormatCallLlmDetails(data, status),
                 "ApplyPatches" => FormatApplyPatchesDetails(data, status),
                 "Build" => data.TryGetProperty("command", out var cmd) && cmd.ValueKind != JsonValueKind.Null
-                    ? (data.TryGetProperty("exit_code", out var ec) ? $"Exit code {ec.GetInt32()}" : "Running")
-                    : "Skipped (no command)",
+                    ? (data.TryGetProperty("exit_code", out var ec) ? string.Format(Strings.Agent_ExitCodeFormat, ec.GetInt32()) : Strings.Agent_RunningStatus)
+                    : Strings.Agent_SkippedNoCommand,
                 _ => ""
             };
         }
@@ -766,25 +786,25 @@ public partial class AgentView : UserControl
     {
         var isMock = data.TryGetProperty("is_mock", out var im) && im.GetBoolean();
         if (status == "running" || status == "started")
-            return isMock ? "Mock mode" : "Generating response...";
+            return isMock ? Strings.Agent_MockMode : Strings.Agent_GeneratingResponse;
         if (status == "completed")
         {
             var chars = data.TryGetProperty("response_chars", out var rc) ? rc.GetInt32() : 0;
-            return isMock ? "Mock response" : $"{chars} chars generated";
+            return isMock ? Strings.Agent_MockResponse : string.Format(Strings.Agent_CharsGeneratedFormat, chars);
         }
-        return isMock ? "Mock mode" : "Real LLM";
+        return isMock ? Strings.Agent_MockMode : Strings.Agent_RealLlm;
     }
 
     private static string FormatApplyPatchesDetails(JsonElement data, string status)
     {
         if (status == "running" || status == "started")
-            return "Applying patches...";
+            return Strings.Agent_ApplyingPatches;
         var parsed = data.TryGetProperty("parsed_count", out var pc) ? pc.GetInt32() : 0;
         if (parsed == 0)
-            return "No patches generated";
+            return Strings.Agent_NoPatches;
         var applied = data.TryGetProperty("applied_count", out var ac) ? ac.GetInt32() : 0;
         var failed = data.TryGetProperty("failed_count", out var fc) ? fc.GetInt32() : 0;
-        return $"{applied} applied, {failed} failed";
+        return string.Format(Strings.Agent_PatchesAppliedFormat, applied, failed);
     }
 
     private void ShowResult(string title, string details, bool success)
@@ -800,34 +820,34 @@ public partial class AgentView : UserControl
 
             var files = _modifiedFiles.Count > 0
                 ? _modifiedFiles
-                : new List<string> { "None" };
+                : new List<string> { Strings.Agent_None };
             FilesList.ItemsSource = files;
 
             if (_failedFiles.Count > 0)
             {
-                var failedItems = files.Count == 1 && files[0] == "None"
+                var failedItems = files.Count == 1 && files[0] == Strings.Agent_None
                     ? new List<string>()
                     : new List<string>(files);
-                failedItems.AddRange(_failedFiles.Select(f => $"FAILED: {f}"));
+                failedItems.AddRange(_failedFiles.Select(f => string.Format(Strings.Agent_FailedFileFormat, f)));
                 FilesList.ItemsSource = failedItems;
             }
 
-            var buildStep = _steps.FirstOrDefault(s => s.Name == "Build");
+            var buildStep = _steps.FirstOrDefault(s => s.Name == FormatStepName("Build"));
             if (buildStep != null)
             {
-                TxtBuildResult.Text = $"Build: {buildStep.Details}";
+                TxtBuildResult.Text = string.Format(Strings.Agent_BuildResultFormat, buildStep.Details);
             }
             else
             {
-                TxtBuildResult.Text = "Build: Not configured";
+                TxtBuildResult.Text = Strings.Agent_BuildNotConfigured;
             }
 
-            TxtTotalTime.Text = $"Total time: {_pipelineStopwatch?.Elapsed.TotalSeconds.ToString("F1") ?? "0"}s";
+            TxtTotalTime.Text = string.Format(Strings.Agent_TotalTimeFormat, _pipelineStopwatch?.Elapsed.TotalSeconds.ToString("F1") ?? "0");
         }
         else
         {
             ResultPanel.Visibility = Visibility.Collapsed;
-            TxtStatus.Text = $"Error: {title}";
+            TxtStatus.Text = Strings.Agent_ErrorPrefix + title;
         }
 
         SaveSession();
@@ -869,12 +889,12 @@ public partial class AgentView : UserControl
             if (step.StatusColor == ColorComplete || step.StatusColor == ColorSkipped)
                 completedSteps.Add(step.Name);
 
-        var planStep = _steps.FirstOrDefault(s => s.Name == "Create Plan");
+        var planStep = _steps.FirstOrDefault(s => s.Name == FormatStepName("CreatePlan"));
         var config = _config.Current ?? _config.Load();
         var taskForTitle = !string.IsNullOrWhiteSpace(_currentTask) ? _currentTask : TxtInput.Text;
         if (string.IsNullOrWhiteSpace(taskForTitle))
             taskForTitle = planStep?.Details ?? "";
-        var title = string.IsNullOrWhiteSpace(taskForTitle) ? "Nova tarefa" : taskForTitle;
+        var title = string.IsNullOrWhiteSpace(taskForTitle) ? Strings.Agent_NewTaskTitle : taskForTitle;
         if (title.Length > 60) title = title.Substring(0, 60) + "…";
         var data = new AgentSessionData
         {
@@ -889,7 +909,7 @@ public partial class AgentView : UserControl
             CurrentStep = TxtStatus.Text,
             CompletedSteps = completedSteps,
             LastTask = !string.IsNullOrWhiteSpace(_currentTask) ? _currentTask : TxtInput.Text,
-            LastError = StatusDot.Fill == ColorError ? TxtStatus.Text.Replace("Error: ", "") : ""
+            LastError = StatusDot.Fill == ColorError ? TxtStatus.Text.Replace(Strings.Agent_ErrorPrefix, "") : ""
         };
 
         _sessions.SaveAgentSession(data);

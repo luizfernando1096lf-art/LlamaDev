@@ -61,6 +61,7 @@ public partial class ModelsView : UserControl
     private string _modelsFolder = "";
     private FileSystemWatcher? _watcher;
     private System.Threading.Timer? _refreshTimer;
+    private int _loadVersion;
 
     private static readonly HashSet<string> SupportedArchitectures = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -108,12 +109,19 @@ public partial class ModelsView : UserControl
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
     {
+        _loadVersion++;
         StopWatcher();
         Strings.LanguageChanged -= RefreshLocalization;
     }
 
     private void LoadModels()
     {
+        _ = LoadModelsAsync();
+    }
+
+    private async Task LoadModelsAsync()
+    {
+        var version = ++_loadVersion;
         var config = App.ConfigService.Load();
 
         if (string.IsNullOrEmpty(config.ModelsFolder) || !Directory.Exists(config.ModelsFolder))
@@ -130,53 +138,65 @@ public partial class ModelsView : UserControl
         NoFolderState.Visibility = Visibility.Collapsed;
         LoadingState.Visibility = Visibility.Visible;
 
+        var folder = config.ModelsFolder;
+        var defaultModel = config.DefaultModel;
         _allModels.Clear();
         _computedHash = null;
         _lastSelectedPath = null;
 
+        List<GgufModel> scanned;
         try
         {
-            var files = Directory.GetFiles(config.ModelsFolder, "*.gguf", SearchOption.AllDirectories);
-
-            foreach (var file in files)
-            {
-                var info = new FileInfo(file);
-                var name = Path.GetFileNameWithoutExtension(file);
-                var arch = ExtractArchitecture(name);
-                var quant = ExtractQuantization(name);
-
-                _allModels.Add(new GgufModel
-                {
-                    Name = name,
-                    FileName = Path.GetFileName(file),
-                    FullPath = file,
-                    Architecture = arch,
-                    Quantization = quant,
-                    SizeBytes = info.Length,
-                    SizeDisplay = AppHelpers.FormatFileSize(info.Length),
-                    Modified = info.LastWriteTime,
-                    ModifiedDisplay = info.LastWriteTime.ToString("MMM dd, yyyy"),
-                    IsDefault = file.Equals(config.DefaultModel, StringComparison.OrdinalIgnoreCase),
-                    IsDefaultVisibility = file.Equals(config.DefaultModel, StringComparison.OrdinalIgnoreCase)
-                        ? Visibility.Visible
-                        : Visibility.Collapsed
-                });
-            }
-
-            _allModels.Sort((a, b) => b.Modified.CompareTo(a.Modified));
+            scanned = await Task.Run(() => ScanModels(folder, defaultModel));
         }
         catch (Exception ex)
         {
             App.LogService.Log(LogCategory.UI, $"Failed to scan models: {ex.Message}");
+            scanned = new List<GgufModel>();
         }
 
-        _modelsFolder = config.ModelsFolder;
+        if (version != _loadVersion) return;
+
+        _allModels.Clear();
+        _allModels.AddRange(scanned);
+        _modelsFolder = folder;
         LoadingState.Visibility = Visibility.Collapsed;
         ApplyFilter();
         StartWatcher(_modelsFolder);
     }
 
-    private string ExtractArchitecture(string filename)
+    private static List<GgufModel> ScanModels(string folder, string defaultModel)
+    {
+        var models = new List<GgufModel>();
+        var files = Directory.GetFiles(folder, "*.gguf", SearchOption.AllDirectories);
+
+        foreach (var file in files)
+        {
+            var info = new FileInfo(file);
+            var name = Path.GetFileNameWithoutExtension(file);
+            var isDefault = file.Equals(defaultModel, StringComparison.OrdinalIgnoreCase);
+
+            models.Add(new GgufModel
+            {
+                Name = name,
+                FileName = Path.GetFileName(file),
+                FullPath = file,
+                Architecture = ExtractArchitecture(name),
+                Quantization = ExtractQuantization(name),
+                SizeBytes = info.Length,
+                SizeDisplay = AppHelpers.FormatFileSize(info.Length),
+                Modified = info.LastWriteTime,
+                ModifiedDisplay = info.LastWriteTime.ToString("MMM dd, yyyy"),
+                IsDefault = isDefault,
+                IsDefaultVisibility = isDefault ? Visibility.Visible : Visibility.Collapsed
+            });
+        }
+
+        models.Sort((a, b) => b.Modified.CompareTo(a.Modified));
+        return models;
+    }
+
+    private static string ExtractArchitecture(string filename)
     {
         var lower = filename.ToLowerInvariant();
         if (lower.Contains("codellama")) return "CodeLLaMA";
@@ -204,7 +224,7 @@ public partial class ModelsView : UserControl
         return "Unknown";
     }
 
-    private string ExtractQuantization(string filename)
+    private static string ExtractQuantization(string filename)
     {
         var lower = filename.ToLowerInvariant();
         if (lower.Contains("iq4_xs")) return "IQ4_XS";

@@ -22,9 +22,9 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Grid.Row="0" Margin="16,16,16,12">
-                    <TextBlock Text="Histórico" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource PrimaryForeground}"/>
-                    <TextBlock Text="Solicitações do agente" FontSize="11" Foreground="{StaticResource MutedForeground}" Margin="0,2,0,12"/>
-                    <Button x:Name="BtnNewTask" Content="Nova Tarefa" Click="OnNewTask" Style="{StaticResource ActionButton}" Padding="12,6" HorizontalAlignment="Stretch"/>
+                    <TextBlock x:Name="TxtHistoryHeader" Text="History" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource PrimaryForeground}"/>
+                    <TextBlock x:Name="TxtHistorySubtitle" Text="Agent requests" FontSize="11" Foreground="{StaticResource MutedForeground}" Margin="0,2,0,12"/>
+                    <Button x:Name="BtnNewTask" Content="New Task" Click="OnNewTask" Style="{StaticResource ActionButton}" Padding="12,6" HorizontalAlignment="Stretch"/>
                 </StackPanel>
 
                 <ListView Grid.Row="1" x:Name="HistoryList" BorderThickness="0" Background="Transparent"
@@ -65,7 +65,7 @@
                     </ListView.ItemContainerStyle>
                 </ListView>
 
-                <TextBlock Grid.Row="2" x:Name="TxtHistoryCount" Text="0 solicitações" FontSize="10"
+                <TextBlock Grid.Row="2" x:Name="TxtHistoryCount" Text="0 requests" FontSize="10"
                            Foreground="{StaticResource MutedForeground}" Margin="16,8,16,12"/>
             </Grid>
         </Border>
@@ -95,7 +95,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0" Text="Task Description" FontSize="12" FontWeight="SemiBold"
+                    <TextBlock x:Name="TxtTaskDescription" Grid.Row="0" Text="Task Description" FontSize="12" FontWeight="SemiBold"
                                Foreground="{StaticResource SecondaryForeground}" Margin="0,0,0,8"/>
 
                     <TextBox x:Name="TxtInput" Grid.Row="1"
@@ -225,11 +225,11 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
 
-                            <TextBlock Grid.Row="0" Text="Result" FontSize="12" FontWeight="SemiBold"
+                            <TextBlock x:Name="TxtResultHeader" Grid.Row="0" Text="Result" FontSize="12" FontWeight="SemiBold"
                                        Foreground="{StaticResource SecondaryForeground}" Margin="0,0,0,8"/>
 
                             <StackPanel Grid.Row="1" x:Name="FilesPanel" Margin="0,0,0,6">
-                                <TextBlock Text="Files Modified:" FontSize="11" FontWeight="SemiBold"
+                                <TextBlock x:Name="TxtFilesModified" Text="Files Modified:" FontSize="11" FontWeight="SemiBold"
                                            Foreground="{StaticResource SecondaryForeground}" Margin="0,0,0,4"/>
                                 <ItemsControl x:Name="FilesList">
                                     <ItemsControl.ItemTemplate>
@@ -255,10 +255,10 @@
                         <TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" FontSize="40"
                                    Foreground="{StaticResource MutedForeground}" HorizontalAlignment="Center"
                                    Margin="0,0,0,12" Opacity="0.5"/>
-                        <TextBlock Text="Agent ready" FontSize="14" FontWeight="SemiBold"
+                        <TextBlock x:Name="TxtEmptyTitle" Text="Agent ready" FontSize="14" FontWeight="SemiBold"
                                    Foreground="{StaticResource SecondaryForeground}" HorizontalAlignment="Center"
                                    Margin="0,0,0,6"/>
-                        <TextBlock Text="Describe a task above and click 'Run Task'"
+                        <TextBlock x:Name="TxtEmptyHint" Text="Describe a task above and click 'Run Task'"
                                    FontSize="12" Foreground="{StaticResource MutedForeground}" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </Grid>
