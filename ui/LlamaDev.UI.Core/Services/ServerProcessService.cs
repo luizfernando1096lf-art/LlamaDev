@@ -377,7 +377,7 @@ public class ServerProcessService
         }
     }
 
-    private static string ResolveModelPath(AppConfig config)
+    internal static string ResolveModelPath(AppConfig config)
     {
         var model = config.DefaultModel;
         if (string.IsNullOrWhiteSpace(model)) return "";

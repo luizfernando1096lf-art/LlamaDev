@@ -51,24 +51,35 @@ public class ConfigService
         "llamadev");
     private static readonly string ConfigFile = Path.Combine(ConfigDir, "config.json");
 
+    private readonly string _configDir;
+    private readonly string _configFile;
+
+    public ConfigService() : this(ConfigDir, ConfigFile) { }
+
+    internal ConfigService(string configDir, string configFile)
+    {
+        _configDir = configDir;
+        _configFile = configFile;
+    }
+
     public AppConfig? Current { get; private set; }
 
-    public bool Exists() => File.Exists(ConfigFile);
+    public bool Exists() => File.Exists(_configFile);
 
     public AppConfig Load()
     {
         try
         {
-            if (File.Exists(ConfigFile))
+            if (File.Exists(_configFile))
             {
-                var info = new FileInfo(ConfigFile);
+                var info = new FileInfo(_configFile);
                 if (info.Length > 1 * 1024 * 1024)
                 {
                     LogService.Default.Log(LogCategory.Error, "Config file too large, using defaults");
                     Current = new AppConfig();
                     return Current;
                 }
-                var json = File.ReadAllText(ConfigFile);
+                var json = File.ReadAllText(_configFile);
                 Current = JsonSerializer.Deserialize<AppConfig>(json) ?? new AppConfig();
 
                 if (Current.LlamaCppParams != null)
@@ -109,14 +120,14 @@ public class ConfigService
     {
         try
         {
-            Directory.CreateDirectory(ConfigDir);
+            Directory.CreateDirectory(_configDir);
             config.IsConfigured = true;
             var json = JsonSerializer.Serialize(config, new JsonSerializerOptions { WriteIndented = true });
-            var tmp = ConfigFile + ".tmp." + Guid.NewGuid().ToString("N");
+            var tmp = _configFile + ".tmp." + Guid.NewGuid().ToString("N");
             try
             {
                 File.WriteAllText(tmp, json);
-                File.Move(tmp, ConfigFile, overwrite: true);
+                File.Move(tmp, _configFile, overwrite: true);
             }
             finally
             {

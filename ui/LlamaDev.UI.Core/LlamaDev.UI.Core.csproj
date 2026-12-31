@@ -13,4 +13,8 @@
     <Content Include="..\..\crates\llamadev-common\data\arg_*.json" Link="Data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="LlamaDev.UI.Core.Tests" />
+  </ItemGroup>
+
 </Project>
