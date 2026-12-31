@@ -7,7 +7,6 @@
     <SolidColorBrush x:Key="CardBackground" Color="#1E2A47"/>
     <SolidColorBrush x:Key="MenuBarBackground" Color="#0F3460"/>
     <SolidColorBrush x:Key="StatusBarBackground" Color="#0F3460"/>
-    <SolidColorBrush x:Key="ToolbarBackground" Color="#0F3460"/>
 
     <!-- Sidebar -->
     <SolidColorBrush x:Key="SidebarBackground" Color="#0F3460"/>
@@ -34,11 +33,9 @@
 
     <!-- Borders -->
     <SolidColorBrush x:Key="BorderBrush" Color="#2A3F5F"/>
-    <SolidColorBrush x:Key="SeparatorBrush" Color="#2A3F5F"/>
 
     <!-- Input -->
     <SolidColorBrush x:Key="InputBackground" Color="#16213E"/>
-    <SolidColorBrush x:Key="InputBorderBrush" Color="#3A5070"/>
 
     <!-- Command preview -->
     <SolidColorBrush x:Key="CommandPreviewBackground" Color="#0D1B2A"/>

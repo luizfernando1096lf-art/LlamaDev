@@ -35,16 +35,13 @@
 
             <!-- Borders -->
             <SolidColorBrush x:Key="BorderBrush" Color="#2A3F5F"/>
-            <SolidColorBrush x:Key="SeparatorBrush" Color="#2A3F5F"/>
 
             <!-- Chrome -->
             <SolidColorBrush x:Key="MenuBarBackground" Color="#0F3460"/>
             <SolidColorBrush x:Key="StatusBarBackground" Color="#0F3460"/>
-            <SolidColorBrush x:Key="ToolbarBackground" Color="#0F3460"/>
 
             <!-- Input -->
             <SolidColorBrush x:Key="InputBackground" Color="#16213E"/>
-            <SolidColorBrush x:Key="InputBorderBrush" Color="#3A5070"/>
 
             <!-- Card styles -->
             <Style x:Key="CardBorder" TargetType="Border">

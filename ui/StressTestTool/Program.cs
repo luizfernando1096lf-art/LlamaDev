@@ -12,14 +12,14 @@ namespace StressTestTool;
 
 class Program
 {
-    static void Main()
+    static void Main(string[] args)
     {
         Console.WriteLine("========================================");
         Console.WriteLine("  LlamaDev STRESS TEST TOOL v2.0");
-        Console.WriteLine("  SPRINT 117 — FOUNDATION VALIDATION");
+        Console.WriteLine("  SPRINT 117 - FOUNDATION VALIDATION");
         Console.WriteLine("========================================\n");
 
-        var runner = new StressRunner();
+        var runner = new StressRunner(args.Length > 0 ? args[0] : null);
         try
         {
             runner.RunAll();
@@ -38,8 +38,15 @@ class Program
 
 public class StressRunner
 {
+    private readonly string? _targetExePath;
     private Process? _appProcess;
     private Process? _targetProcess;
+
+    public StressRunner(string? targetExePath = null)
+    {
+        _targetExePath = targetExePath;
+    }
+
     private readonly List<string> _navPages = new() {
         "Dashboard", "Chat", "Agent", "Workspace", "Models",
         "Server", "Settings", "Logs", "Diagnostics", "Advisor"
@@ -92,7 +99,15 @@ public class StressRunner
 
     private bool LaunchTargetApp()
     {
-        var exePath = @"C:\Users\RIG5\Documents\opencode\LlamaDev\_release\LlamaDev-Test\LlamaDev.UI.exe";
+        var exePath = _targetExePath;
+        if (string.IsNullOrWhiteSpace(exePath))
+            exePath = Environment.GetEnvironmentVariable("LLAMADEV_UI_EXE");
+        if (string.IsNullOrWhiteSpace(exePath))
+        {
+            Console.WriteLine("ERROR: LlamaDev.UI.exe path not provided.");
+            Console.WriteLine("Usage: StressTestTool <path-to-LlamaDev.UI.exe> (or set LLAMADEV_UI_EXE)");
+            return false;
+        }
         if (!File.Exists(exePath))
         {
             Console.WriteLine($"ERROR: Executable not found at {exePath}");
