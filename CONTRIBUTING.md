@@ -19,8 +19,9 @@ cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace --no-fail-fast
 
-# WPF application
-dotnet build ui/LlamaDev.UI/LlamaDev.UI.csproj -c Release --nologo
+# .NET solution (WPF app, Core, tests, StressTestTool)
+dotnet build ui/LlamaDev.sln -c Release --nologo
+dotnet test ui/LlamaDev.UI.Core.Tests/LlamaDev.UI.Core.Tests.csproj -c Release --nologo
 ```
 
 If the MSVC linker is not available on your machine, install the "Desktop development with C++" workload from Visual Studio Build Tools. The Rust workspace is tested on Windows because several integration tests exercise Windows commands.
@@ -32,7 +33,9 @@ If the MSVC linker is not available on your machine, install the "Desktop develo
 | `crates/` | Rust workspace (20 crates): agent engine, CLI, context, prompt, patch, build, connector, workspace, UI support, etc. |
 | `ui/LlamaDev.UI/` | WPF application (views, localization, application entry point) |
 | `ui/LlamaDev.UI.Core/` | Shared models, services, persistence, hardware profiler |
-| `docs/` | Technical documentation and audit reports |
+| `ui/LlamaDev.UI.Core.Tests/` | xUnit tests for the Core library |
+| `ui/StressTestTool/` | Manual stress-test console tool |
+| `docs/` | Technical documentation and audit reports (historical reports in `docs/archive/`) |
 
 ## Guidelines
 

@@ -2,7 +2,28 @@
 
 All notable changes to LlamaDev are documented here.
 
-## [Unreleased] - 2026-12-30 — Full Audit & GitHub Readiness
+## [Unreleased] - 2026-12-31 - Follow-up Audit Suggestions
+
+### Added
+
+- `ui/LlamaDev.UI.Core.Tests/` xUnit project (49 tests) covering `PathSafety.IsWithinDirectory`, `ProfileService` (validation, TOML round-trip, sanitization, `ProfileStore` CRUD), `ConfigService`, `CommandBuilder` (argument building, sanitization, filtering, preview quoting) and `ServerProcessService.ResolveModelPath`.
+- `ui/LlamaDev.sln` with `LlamaDev.UI.Core`, `LlamaDev.UI`, `LlamaDev.UI.Core.Tests` and `StressTestTool`; CI now restores/builds the solution and runs the .NET tests.
+- `AgentView` localization: 65 new `Agent_*` keys in `Strings.Designer.cs`, `Strings.en.cs` and `StringsPtBr.cs` (489 keys, all three files in sync); XAML labels, status/step messages, result summaries and error dialogs now come from `Strings`.
+- `docs/archive/` with 9 historical reports and an index; README, PHASES and CONTRIBUTING point to the current docs and archive.
+
+### Changed
+
+- `ModelsView.LoadModels` now scans `*.gguf` files on a background thread (`Task.Run`) with a load-version guard so stale scans do not overwrite newer results.
+- `ConfigService` accepts an internal config directory/file path for isolated tests; `ServerProcessService.ResolveModelPath` is internal with `InternalsVisibleTo` for the test project.
+- `StressTestTool` takes the `LlamaDev.UI.exe` path from its first argument or `LLAMADEV_UI_EXE` instead of a hardcoded local path.
+- Dependabot NuGet config watches all .NET project directories under `ui/`.
+
+### Removed
+
+- Unused Rust crate dependencies removed across 19 crates (51 dependency entries, e.g. `anyhow` from `llamadev-permission` and `llamadev-build`); `Cargo.lock` updated, `cargo clippy --workspace --all-targets -- -D warnings` is clean and all 382 workspace tests pass.
+- Unused XAML brushes `InputBorderBrush`, `SeparatorBrush` and `ToolbarBackground` removed from `App.xaml`, `Themes/Dark.xaml` and `Themes/Light.xaml` (`ErrorLight` and `NavButtonActive` are in use and kept).
+
+## [Unreleased] - 2026-12-30 - Full Audit & GitHub Readiness
 
 ### Fixed — Rust
 

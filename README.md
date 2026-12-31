@@ -30,7 +30,7 @@ LlamaDev is a Windows desktop application that provides two modes of AI-assisted
 ## Quick Start
 
 1. Install [.NET 8.0 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) and [llama.cpp](https://github.com/ggml-org/llama.cpp)
-2. Build the WPF application: `dotnet build ui/LlamaDev.UI/LlamaDev.UI.csproj -c Release`
+2. Build the .NET solution: `dotnet build ui/LlamaDev.sln -c Release`
 3. Build the Rust CLI (required by the Agent view): `cargo build --release --bin llamadev`
 4. Run the application from `ui/LlamaDev.UI/bin/Release/net8.0-windows/LlamaDev.UI.exe`
 5. Follow the configuration wizard to set up the llama.cpp backend and model
@@ -69,8 +69,10 @@ LlamaDev/
 │   ├── llamadev-search/       # Semantic search (stub)
 │   └── llamadev-indexer/      # AST indexing (stub)
 ├── ui/                        # .NET WPF application
+│   ├── LlamaDev.sln           # .NET solution (Core, UI, tests, StressTestTool)
 │   ├── LlamaDev.UI/           # WPF views, app entry
 │   ├── LlamaDev.UI.Core/      # Models, services, localization
+│   ├── LlamaDev.UI.Core.Tests/ # xUnit tests for the Core library
 │   └── StressTestTool/        # Manual stress-test console tool
 ├── docs/                      # Technical documentation and audit reports
 └── .github/                   # CI workflow, issue/PR templates, Dependabot
@@ -86,8 +88,9 @@ cargo test --workspace --no-fail-fast
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 
-# .NET build (Release)
-dotnet build ui/LlamaDev.UI/LlamaDev.UI.csproj -c Release --nologo
+# .NET build (Release) + tests
+dotnet build ui/LlamaDev.sln -c Release --nologo
+dotnet test ui/LlamaDev.UI.Core.Tests/LlamaDev.UI.Core.Tests.csproj -c Release --nologo
 ```
 
 See [TESTING.md](TESTING.md) for the full testing protocol and Definition of Done.
@@ -108,6 +111,7 @@ See [TESTING.md](TESTING.md) for the full testing protocol and Definition of Don
 | [LLAMACPP_INTEGRATION.md](LLAMACPP_INTEGRATION.md) | llama.cpp integration |
 | [TESTING.md](TESTING.md) | Testing protocol and DoD |
 | [docs/AUDIT-REPORT-2026-12-30.md](docs/AUDIT-REPORT-2026-12-30.md) | Latest full audit (Rust + C# + repository) |
+| [docs/archive/](docs/archive/README.md) | Archived historical reports (earlier sprints and audits) |
 
 ## Contributing
 

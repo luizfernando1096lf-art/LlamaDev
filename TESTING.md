@@ -4,20 +4,19 @@
 
 | Component | Tests | Status |
 |-----------|-------|--------|
-| Rust workspace | 369 | All passing |
+| Rust workspace | 382 | All passing |
+| .NET Core (xUnit) | 49 | All passing |
 | .NET UI | Build only | 0 errors, 0 warnings |
 
 ## Running Tests
 
-```bash
+```powershell
 # Rust tests
-cargo test --workspace
+cargo test --workspace --no-fail-fast
 
-# .NET build
-dotnet build ui/LlamaDev.UI/LlamaDev.UI.csproj
-
-# .NET build (release)
-dotnet build ui/LlamaDev.UI/LlamaDev.UI.csproj -c Release
+# .NET solution build and Core tests
+dotnet build ui/LlamaDev.sln -c Release --nologo
+dotnet test ui/LlamaDev.UI.Core.Tests/LlamaDev.UI.Core.Tests.csproj -c Release --nologo
 ```
 
 ## Rust Test Distribution
@@ -78,7 +77,7 @@ A feature is NOT complete until ALL of the following are true:
 ### 1. Compiles
 ```bash
 cargo test --workspace        # 0 errors
-dotnet build ui/...           # 0 errors, 0 warnings
+dotnet build ui/LlamaDev.sln -c Release  # 0 errors, 0 warnings
 ```
 
 ### 2. Executes
@@ -88,7 +87,8 @@ dotnet build ui/...           # 0 errors, 0 warnings
 
 ### 3. Automated Tests Pass
 ```bash
-cargo test --workspace        # All 369 tests pass
+cargo test --workspace        # All 382 tests pass
+dotnet test ui/LlamaDev.UI.Core.Tests/LlamaDev.UI.Core.Tests.csproj -c Release  # All 49 tests pass
 ```
 
 ### 4. Manual Tests Pass

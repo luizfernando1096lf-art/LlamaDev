@@ -1,6 +1,6 @@
 # Audit Report — 2026-08-26 (Open-Source Hardening) — Supersedes 2026-07-27
 
-> **Novo relatório completo:** `docs/AUDIT-REPORT-2026-08-26.md` — 26/08/2026, 0 crítico/alto, 67 achados fechados (58 + 9 residuais + 10 docs re-read), 369 testes, 0 build erros, release 26/08 pronta para GitHub.
+> **Novo relatório completo:** `docs/archive/AUDIT-REPORT-2026-08-26.md` — 26/08/2026, 0 crítico/alto, 67 achados fechados (58 + 9 residuais + 10 docs re-read), 369 testes, 0 build erros, release 26/08 pronta para GitHub.
 >
 > O conteúdo abaixo (2026-07-27) é mantido como histórico.
 

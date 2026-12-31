@@ -80,6 +80,16 @@
 - [x] GitHub: LICENSE MIT, `.gitignore`, `.gitattributes`, `.editorconfig`, CI (Rust + .NET), Dependabot, templates de issue/PR, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, SUPPORT
 - [x] Versões alinhadas em 1.3.0; README/TODO/CHANGELOG e `docs/AUDIT-REPORT-2026-12-30.md` atualizados
 
+### Auditoria 30/12 - Sugestões de acompanhamento (31/12)
+- [x] Testes C# xUnit para `LlamaDev.UI.Core` (49 testes) e execução no CI
+- [x] i18n do `AgentView` (65 chaves novas nos 3 arquivos `Strings`, 489 chaves sincronizadas)
+- [x] `ModelsView.LoadModels`: varredura de `*.gguf` em `Task.Run` com guarda de versão
+- [x] Chaves XAML não usadas removidas (`InputBorderBrush`, `SeparatorBrush`, `ToolbarBackground`); `ErrorLight` e `NavButtonActive` mantidas por estarem em uso
+- [x] Relatórios históricos movidos para `docs/archive/` (9 arquivos + índice)
+- [x] `ui/LlamaDev.sln` criada com UI, Core, testes e `StressTestTool`; CI compila a solução
+- [x] Dependências Rust não usadas removidas em 19 crates (51 linhas)
+- [ ] Workflow de release (`.github/workflows/release.yml`): adiar até definir empacotamento/assinatura
+
 ## Next
 
 - [ ] Multi-turn agent loop (error recovery, self-correction)

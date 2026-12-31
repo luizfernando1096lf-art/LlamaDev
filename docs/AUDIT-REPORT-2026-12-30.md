@@ -105,7 +105,32 @@ repositório, com correção de bugs, limpeza de lints e preparação para GitHu
   `projetos/`, `migrations/`, `proto/` e `Leia a documentação existente antes.txt`
   (este último é o guia de escopo do usuário).
 
-## Sugestões fora do escopo (não implementadas)
+## Acompanhamento das sugestões (2026-12-31)
+
+Itens 3, 4, 6, 7, 8, 9 e 10 implementados; itens 1 e 2 concluídos/decididos;
+item 5 permanece pendente de definição de empacotamento.
+
+| # | Status | Resultado |
+|---|---|---|
+| 1 | Concluído | Links, badges e metadados apontam para `luizfernando1096lf-art/LlamaDev`. |
+| 2 | Decidido | Artefatos temporários removidos; `projetos/`, `migrations/`, `proto/`, `tests/`, `LlamaDev/` e o guia local mantidos por decisão do usuário (ignorados pelo git). |
+| 3 | Implementado | Novo projeto `ui/LlamaDev.UI.Core.Tests` (xUnit 2.6.2) com 49 testes para `PathSafety`, `ProfileService`/`ProfileStore`, `ConfigService`, `CommandBuilder` e `ServerProcessService.ResolveModelPath`; CI executa `dotnet test`. |
+| 4 | Implementado | 51 linhas de dependências não usadas removidas de 19 crates (ex.: `anyhow` em `llamadev-permission`, `uuid` dev-dep em `llamadev-connector`); `[workspace.dependencies]` mantém apenas dependências referenciadas. |
+| 5 | Pendente | `.github/workflows/release.yml` adiado até definir empacotamento/assinatura (registrado em `TODO.md`). |
+| 6 | Implementado | `AgentView` localizado com 65 chaves `Agent_*` nos 3 arquivos `Strings` (489 chaves sincronizadas); títulos, passos, status, resumo de resultado e erros usam `Strings`. |
+| 7 | Implementado | `ModelsView.LoadModels` executa a varredura de `*.gguf` em `Task.Run` com guarda de versão (`_loadVersion`) contra cargas concorrentes. |
+| 8 | Implementado (ajustado) | Verificação real mostrou que `ErrorLight` e `NavButtonActive` são usadas em code-behind e foram mantidas; removidas apenas `InputBorderBrush`, `SeparatorBrush` e `ToolbarBackground` de `App.xaml`, `Themes/Dark.xaml` e `Themes/Light.xaml`. |
+| 9 | Implementado | 9 relatórios históricos movidos para `docs/archive/` com `docs/archive/README.md`; referências em README e `PHASES.md` atualizadas. |
+| 10 | Implementado | `ui/LlamaDev.sln` inclui Core, UI, Core.Tests e `StressTestTool`; CI restaura/compila a solução; `StressTestTool` recebe o caminho do executável por argumento ou `LLAMADEV_UI_EXE` em vez de caminho fixo. |
+
+Validação local em 2026-12-31: `dotnet build ui/LlamaDev.sln -c Release -warnaserror`
+(0 erros/0 avisos), `dotnet test` (49/49), `cargo fmt --all -- --check`,
+`cargo metadata --locked`, `cargo clippy --workspace --all-targets -- -D warnings`
+e `cargo test --workspace` (382/382). Para o build local com gnullvm, as features
+TLS do `reqwest` foram desabilitadas temporariamente porque `aws-lc-sys` exige
+`clang`; o CI em `windows-latest` valida a configuração completa.
+
+## Sugestões fora do escopo (histórico - 2026-12-30)
 
 1. **Repositório remoto**: substituir `OWNER` quando o repositório for movido
    para outra conta/org (atualmente os links apontam para

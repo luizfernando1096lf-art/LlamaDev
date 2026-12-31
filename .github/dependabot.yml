@@ -14,7 +14,11 @@ updates:
           - patch
 
   - package-ecosystem: nuget
-    directory: "/ui/LlamaDev.UI"
+    directories:
+      - "/ui/LlamaDev.UI"
+      - "/ui/LlamaDev.UI.Core"
+      - "/ui/LlamaDev.UI.Core.Tests"
+      - "/ui/StressTestTool"
     schedule:
       interval: weekly
     open-pull-requests-limit: 5

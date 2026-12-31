@@ -176,7 +176,7 @@ WPF views (10 pages), config service, localization (EN + PT-BR), hardware profil
 - **WPF object fixes:** 25 static frozen brushes replace ~30 per-instance allocations across 7 views
 - **Rust analysis:** No memory leaks, no orphan threads, no deadlock risk, lock usage safe
 - **Verification:** 349 Rust tests pass, .NET builds clean, 0 remaining issues
-- **Report:** docs/RESOURCE-ANALYSIS-REPORT.md
+- **Report:** docs/archive/RESOURCE-ANALYSIS-REPORT.md
 
 ## Phase 25: Open-Source Hardening (26/08/2026)
 

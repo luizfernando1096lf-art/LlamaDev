@@ -40,7 +40,7 @@ jobs:
         run: cargo test --workspace --no-fail-fast
 
   dotnet:
-    name: .NET build (Release)
+    name: .NET build and tests (Release)
     runs-on: windows-latest
     steps:
       - name: Checkout
@@ -52,7 +52,10 @@ jobs:
           dotnet-version: 8.0.x
 
       - name: Restore
-        run: dotnet restore ui/LlamaDev.UI/LlamaDev.UI.csproj
+        run: dotnet restore ui/LlamaDev.sln
 
       - name: Build
-        run: dotnet build ui/LlamaDev.UI/LlamaDev.UI.csproj -c Release --no-restore --nologo -warnaserror
+        run: dotnet build ui/LlamaDev.sln -c Release --no-restore --nologo -warnaserror
+
+      - name: Test
+        run: dotnet test ui/LlamaDev.UI.Core.Tests/LlamaDev.UI.Core.Tests.csproj -c Release --no-build --nologo
